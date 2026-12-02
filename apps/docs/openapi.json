@@ -4602,6 +4602,9 @@
       "WorkspaceCapabilities": {
         "type": "object",
         "properties": {
+          "readWorkspace": {
+            "type": "boolean"
+          },
           "manageProjects": {
             "type": "boolean"
           },
@@ -4661,6 +4664,7 @@
           }
         },
         "required": [
+          "readWorkspace",
           "manageProjects",
           "createProjects",
           "updateProjects",

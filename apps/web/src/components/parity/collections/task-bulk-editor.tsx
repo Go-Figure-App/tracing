@@ -24,7 +24,9 @@ export function TaskBulkEditor({
 }) {
   const { t } = useTranslation();
   const client = useQueryClient();
-  const { canUpdateTasks, canAssignTasks } = useWorkspacePermission();
+  const { canUpdateTasks, canAssignTasks, canReadWorkspace } =
+    useWorkspacePermission();
+  const canAssign = canAssignTasks() && canReadWorkspace();
   const [field, setField] = useState<
     "updatePriority" | "updateStatus" | "updateAssignee" | "updateDueDate"
   >(canUpdateTasks() ? "updatePriority" : "updateAssignee");
@@ -32,7 +34,7 @@ export function TaskBulkEditor({
     queries: [...new Set(projectIds)].map((projectId) => ({
       queryKey: ["workspace-users", workspaceId, "project", projectId],
       queryFn: () => getProjectMembers({ workspaceId, projectId }),
-      enabled: field === "updateAssignee",
+      enabled: field === "updateAssignee" && canAssign,
     })),
   });
   const dateInput = useRef<HTMLInputElement>(null);
@@ -100,7 +102,8 @@ export function TaskBulkEditor({
   });
   const disabled =
     mutation.isPending ||
-    (field === "updateAssignee" ? !canAssignTasks() : !canUpdateTasks());
+    (field === "updateAssignee" ? !canAssign : !canUpdateTasks());
+  if (!canUpdateTasks() && !canAssign) return null;
   return (
     <div
       role="group"
@@ -139,7 +142,7 @@ export function TaskBulkEditor({
             </option>
           </>
         )}
-        {canAssignTasks() && (
+        {canAssign && (
           <option value="updateAssignee">
             {t("parity:views.propertyNames.assignee")}
           </option>

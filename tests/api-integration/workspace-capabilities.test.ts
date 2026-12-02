@@ -142,3 +142,35 @@ it("does not reveal capabilities in a workspace the caller isn't in", async () =
   const response = await getCapabilities(workspace.id, outsider.cookie);
   expect(response.status).toBe(404);
 });
+
+it("reports workspace read independently from assignment for custom roles", async () => {
+  await signup("owner@example.com");
+  const assigner = await signup("assigner@example.com");
+  const workspace = await seedWorkspace();
+  await db.insert(schema.workspaceRoleTable).values({
+    workspaceId: workspace.id,
+    role: "assign-only",
+    permission: JSON.stringify({
+      project: ["read"],
+      task: ["read", "assign"],
+    }),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  await db.insert(schema.workspaceUserTable).values({
+    workspaceId: workspace.id,
+    userId: assigner.id,
+    role: "assign-only",
+    joinedAt: new Date(),
+  });
+  const capabilities = await getCapabilities(workspace.id, assigner.cookie);
+  expect(capabilities.status).toBe(200);
+  expect(await capabilities.json()).toMatchObject({
+    assignTasks: true,
+    readWorkspace: false,
+  });
+  const members = await app.request(`/api/workspace/${workspace.id}/members`, {
+    headers: { Origin: origin, Cookie: assigner.cookie },
+  });
+  expect(members.status).toBe(403);
+});

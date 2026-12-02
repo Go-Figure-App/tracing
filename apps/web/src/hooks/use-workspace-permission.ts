@@ -64,6 +64,7 @@ export function useWorkspacePermission() {
       canCreateLabels: () => can.createLabels,
       canUpdateLabels: () => can.updateLabels,
       canDeleteLabels: () => can.deleteLabels,
+      canReadWorkspace: () => can.readWorkspace,
       canManageWorkspace: () => can.manageWorkspace,
       canManageSettings: () => can.manageSettings,
       canDeleteWorkspace: () => can.deleteWorkspace,

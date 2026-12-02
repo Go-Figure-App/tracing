@@ -1315,3 +1315,21 @@ Final review-fix client checks passed: all 2,089 web tests and all 159 mobile te
 Together with the successful API rerun and other workspace package suites, every
 workspace unit suite passed. The batch also passed all five browser regressions,
 root lint, locale synchronization, typechecks and diff checks.
+
+The completed second automatic review found one remaining custom-role edge case:
+`task:assign` does not imply the `workspace:read` permission required by member
+choices. The permission bundle now exposes `readWorkspace`; both issue-table and
+cycle bulk selection require it for assignment-only access, and the assignee field
+and member queries use the same gate. Roles with task-update access can still edit
+other fields. The member endpoint's authorization remains unchanged. A real-auth
+integration regression confirms that a custom assignment-only role reports
+`assignTasks=true`, `readWorkspace=false`, and receives 403 from member listing;
+UI tests confirm that this role neither sees assignment controls nor makes denied
+member queries. The capability contract was regenerated. All three capability
+integration tests and seven focused UI/permission tests passed, along with root
+lint, locale synchronization and all 22 typecheck/build graph tasks.
+
+The second fix batch passed the complete workspace unit graph (26/26 tasks),
+including all 2,090 web tests, plus the custom-role integration suite. No tests or
+timeouts were weakened. The prior CI round was fully green; its completed review
+had only the permission-gating finding addressed by this batch.

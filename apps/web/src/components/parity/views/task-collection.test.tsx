@@ -12,6 +12,7 @@ vi.mock("@/hooks/use-workspace-permission", () => ({
   useWorkspacePermission: () => ({
     canUpdateTasks: () => true,
     canAssignTasks: () => true,
+    canReadWorkspace: () => true,
   }),
 }));
 vi.mock("../collections/task-bulk-editor", () => ({

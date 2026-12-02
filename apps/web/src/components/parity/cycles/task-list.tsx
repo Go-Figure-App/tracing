@@ -44,8 +44,9 @@ export function CycleTaskList({
     getNextPageParam: (page) => (page.hasMore ? page.page + 1 : undefined),
   });
   const items = query.isError ? [] : uniquePageItems(query.data?.pages);
-  const { canUpdateTasks, canAssignTasks } = useWorkspacePermission();
-  const editable = canUpdateTasks() || canAssignTasks();
+  const { canUpdateTasks, canAssignTasks, canReadWorkspace } =
+    useWorkspacePermission();
+  const editable = canUpdateTasks() || (canAssignTasks() && canReadWorkspace());
   const busy = useIsMutating({ mutationKey: ["parity", "task-bulk"] }) > 0;
   const selection = useRowSelection(items.map((item) => item.id));
   const groups = groupCycleTasks(items, groupBy, t("parity:cycles.unassigned"));

@@ -9,6 +9,11 @@ import {
 import { afterEach, expect, it, vi } from "vite-plus/test";
 import getProjectMembers from "@/fetchers/workspace-user/get-project-members";
 import bulkOperation from "@/fetchers/task/bulk-operation";
+const permissions = vi.hoisted(() => ({
+  update: true,
+  assign: true,
+  readWorkspace: true,
+}));
 import { TaskBulkEditor } from "./task-bulk-editor";
 
 vi.mock("react-i18next", async (original) => ({
@@ -24,12 +29,16 @@ vi.mock("@/fetchers/workspace-user/get-project-members", () => ({
 vi.mock("../planning/queries", () => ({ refreshPlanning: vi.fn() }));
 vi.mock("@/hooks/use-workspace-permission", () => ({
   useWorkspacePermission: () => ({
-    canUpdateTasks: () => true,
-    canAssignTasks: () => true,
+    canUpdateTasks: () => permissions.update,
+    canAssignTasks: () => permissions.assign,
+    canReadWorkspace: () => permissions.readWorkspace,
   }),
 }));
 afterEach(() => {
   cleanup();
+  permissions.update = true;
+  permissions.assign = true;
+  permissions.readWorkspace = true;
   vi.clearAllMocks();
 });
 
@@ -118,4 +127,36 @@ it("loads assignees independently of Views and intersects access across selected
       value: "user",
     }),
   );
+});
+
+it("hides assignee controls and skips member requests without workspace read permission", () => {
+  permissions.readWorkspace = false;
+  const client = new QueryClient();
+  const tree = () => (
+    <QueryClientProvider client={client}>
+      <TaskBulkEditor
+        workspaceId="w"
+        ids={["a"]}
+        projectIds={["p"]}
+        timeZone="UTC"
+        clear={vi.fn()}
+      />
+    </QueryClientProvider>
+  );
+  const { rerender } = render(tree());
+  expect(
+    screen.queryByRole("option", {
+      name: "parity:views.propertyNames.assignee",
+    }),
+  ).not.toBeInTheDocument();
+  expect(getProjectMembers).not.toHaveBeenCalled();
+  expect(
+    screen.getByRole("button", { name: "parity:planning.save" }),
+  ).toBeEnabled();
+  permissions.update = false;
+  rerender(tree());
+  expect(
+    screen.queryByRole("group", { name: "parity:collections.bulkEdit" }),
+  ).not.toBeInTheDocument();
+  expect(getProjectMembers).not.toHaveBeenCalled();
 });

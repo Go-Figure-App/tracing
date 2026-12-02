@@ -23,8 +23,9 @@ export function TaskCollection({
   timeZone: string;
 }) {
   const { t, i18n } = useTranslation();
-  const { canUpdateTasks, canAssignTasks } = useWorkspacePermission();
-  const editable = canUpdateTasks() || canAssignTasks();
+  const { canUpdateTasks, canAssignTasks, canReadWorkspace } =
+    useWorkspacePermission();
+  const editable = canUpdateTasks() || (canAssignTasks() && canReadWorkspace());
   const busy = useIsMutating({ mutationKey: ["parity", "task-bulk"] }) > 0;
   const selection = useRowSelection(tasks.map((task) => task.id));
   const [widths, setWidths] = useState<Record<string, number>>({});
