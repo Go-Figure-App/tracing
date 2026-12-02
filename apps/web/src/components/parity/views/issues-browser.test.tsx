@@ -188,3 +188,48 @@ it("keeps drafts across background refreshes and resets them explicitly after a 
   expect(screen.getByLabelText("Filters")).toHaveTextContent('"urgent"');
   expect(screen.getByLabelText("Layout")).toHaveValue("list");
 });
+
+it("keeps initiative scope across filter edits and scopes query cache separately", async () => {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  const { rerender } = render(
+    <QueryClientProvider client={client}>
+      <IssuesBrowser workspaceId="w" initiativeId="initiative-a" />
+    </QueryClientProvider>,
+  );
+  await waitFor(() => expect(getWorkspaceTasks).toHaveBeenCalled());
+  expect(getWorkspaceTasks).toHaveBeenLastCalledWith(
+    "w",
+    expect.objectContaining({
+      filters: JSON.stringify([
+        { field: "initiative", operator: "is", values: ["initiative-a"] },
+      ]),
+    }),
+  );
+  fireEvent.click(screen.getByText("Filter high"));
+  await waitFor(() =>
+    expect(getWorkspaceTasks).toHaveBeenLastCalledWith(
+      "w",
+      expect.objectContaining({
+        filters: JSON.stringify([
+          { field: "priority", operator: "is", values: ["high"] },
+          { field: "initiative", operator: "is", values: ["initiative-a"] },
+        ]),
+      }),
+    ),
+  );
+  rerender(
+    <QueryClientProvider client={client}>
+      <IssuesBrowser workspaceId="w" initiativeId="initiative-b" />
+    </QueryClientProvider>,
+  );
+  await waitFor(() =>
+    expect(getWorkspaceTasks).toHaveBeenLastCalledWith(
+      "w",
+      expect.objectContaining({
+        filters: expect.stringContaining("initiative-b"),
+      }),
+    ),
+  );
+});

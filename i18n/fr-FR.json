@@ -5663,7 +5663,10 @@
 			"layout": "Disposition",
 			"noHealthUpdates": "Aucune mise à jour",
 			"issues": "Tickets",
-			"clear": "Effacer la date"
+			"clear": "Effacer la date",
+			"editDescription": "Modifier la description",
+			"manageInitiatives": "Gérer les initiatives",
+			"team": "Équipe"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6018,7 +6021,21 @@
 			"deleteWarning": "Supprimer cette équipe ? Tous les projets et tâches seront conservés et n’auront plus d’équipe.",
 			"notFound": "Équipe introuvable",
 			"empty": "Aucune équipe pour le moment",
-			"counts": "{{members}} membres · {{projects}} projets"
+			"counts": "{{members}} membres · {{projects}} projets",
+			"keyHint": "Utilisez 2 à 5 lettres majuscules de A à Z, par exemple PROD ou MKT. Les clés doivent être uniques dans cet espace de travail."
+		},
+		"collections": {
+			"addInitiative": "Ajouter une initiative",
+			"bulkEdit": "Modification groupée",
+			"issue": "Tâche",
+			"partialFailure": "Impossible de mettre à jour {{count}} éléments. Vérifiez la sélection restante et réessayez.",
+			"removeInitiative": "Retirer une initiative",
+			"resizeColumn": "Redimensionner la colonne {{name}}",
+			"selectAll": "Sélectionner toutes les lignes visibles",
+			"selected": "{{count}} sélectionnés",
+			"selectRow": "Sélectionner {{name}}",
+			"chooseStatus": "Choisissez un statut commun aux projets sélectionnés",
+			"taskPartialFailure": "{{count}} éléments n’ont pas été mis à jour. Vérifiez la sélection avant de réessayer ; certains éléments ont peut-être déjà été mis à jour."
 		}
 	}
 }

@@ -5756,7 +5756,10 @@
 			"layout": "Układ",
 			"noHealthUpdates": "Brak aktualizacji",
 			"issues": "Zadania",
-			"clear": "Wyczyść datę"
+			"clear": "Wyczyść datę",
+			"editDescription": "Edytuj opis",
+			"manageInitiatives": "Zarządzaj inicjatywami",
+			"team": "Zespół"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6113,7 +6116,21 @@
 			"deleteWarning": "Usunąć ten zespół? Wszystkie projekty i zadania zostaną zachowane i pozostaną bez zespołu.",
 			"notFound": "Nie znaleziono zespołu",
 			"empty": "Brak zespołów",
-			"counts": "{{members}} członków · {{projects}} projektów"
+			"counts": "{{members}} członków · {{projects}} projektów",
+			"keyHint": "Użyj 2–5 wielkich liter od A do Z, na przykład PROD lub MKT. Klucze muszą być unikalne w tym obszarze roboczym."
+		},
+		"collections": {
+			"addInitiative": "Dodaj inicjatywę",
+			"bulkEdit": "Edycja zbiorcza",
+			"issue": "Zadanie",
+			"partialFailure": "Nie udało się zaktualizować {{count}} elementów. Sprawdź pozostałe zaznaczenie i spróbuj ponownie.",
+			"removeInitiative": "Usuń inicjatywę",
+			"resizeColumn": "Zmień szerokość kolumny {{name}}",
+			"selectAll": "Zaznacz wszystkie widoczne wiersze",
+			"selected": "Zaznaczono: {{count}}",
+			"selectRow": "Zaznacz {{name}}",
+			"chooseStatus": "Wybierz status wspólny dla zaznaczonych projektów",
+			"taskPartialFailure": "Nie zaktualizowano {{count}} elementów. Przed ponowną próbą sprawdź zaznaczone elementy; część mogła już zostać zaktualizowana."
 		}
 	}
 }

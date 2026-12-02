@@ -1,3 +1,10 @@
+import { useIsMutating } from "@tanstack/react-query";
+import { useState } from "react";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
+import { useRowSelection } from "../collections/use-row-selection";
+import { TaskBulkEditor } from "../collections/task-bulk-editor";
+import { ColumnResize } from "../collections/column-resize";
+import { PlanningStatusIcon } from "../planning/status-icon";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import type { ViewDisplay, WorkspaceTask } from "@/fetchers/parity/views";
@@ -16,6 +23,13 @@ export function TaskCollection({
   timeZone: string;
 }) {
   const { t, i18n } = useTranslation();
+  const { canUpdateTasks, canAssignTasks, canReadWorkspace } =
+    useWorkspacePermission();
+  const editable = canUpdateTasks() || (canAssignTasks() && canReadWorkspace());
+  const busy = useIsMutating({ mutationKey: ["parity", "task-bulk"] }) > 0;
+  const selection = useRowSelection(tasks.map((task) => task.id));
+  const [widths, setWidths] = useState<Record<string, number>>({});
+  const width = (key: string) => widths[key] ?? (key === "title" ? 360 : 160);
   const missing = t(
     display.groupBy === "label"
       ? "parity:views.noLabel"
@@ -58,6 +72,154 @@ export function TaskCollection({
           : null;
     }
   };
+  if (display.layout === "list") {
+    const columns = ["title", ...display.properties];
+    return (
+      <div className="space-y-3">
+        {editable && selection.selected.length > 0 && (
+          <TaskBulkEditor
+            workspaceId={workspaceId}
+            timeZone={timeZone}
+            ids={selection.selected}
+            projectIds={[
+              ...new Set(
+                tasks
+                  .filter((task) => selection.selected.includes(task.id))
+                  .map((task) => task.projectId),
+              ),
+            ]}
+            clear={() => selection.setSelected([])}
+          />
+        )}
+        <div className="overflow-x-auto">
+          <table
+            className="table-fixed text-left text-xs"
+            style={{
+              width:
+                columns.reduce((sum, key) => sum + width(key), 0) +
+                (editable ? 40 : 0) +
+                40,
+              minWidth: "100%",
+            }}
+          >
+            <colgroup>
+              {editable && <col style={{ width: 40 }} />}
+              {columns.map((key) => (
+                <col key={key} style={{ width: width(key) }} />
+              ))}
+              <col style={{ width: 40 }} />
+            </colgroup>
+            <thead>
+              <tr>
+                {editable && (
+                  <th className="px-3">
+                    <input
+                      type="checkbox"
+                      disabled={busy}
+                      aria-label={t("parity:collections.selectAll")}
+                      checked={selection.all}
+                      onChange={selection.toggleAll}
+                    />
+                  </th>
+                )}
+                {columns.map((key) => {
+                  const label =
+                    key === "title"
+                      ? t("parity:collections.issue")
+                      : t(`parity:views.propertyNames.${key}`);
+                  return (
+                    <th
+                      key={key}
+                      className="relative p-3 font-normal text-muted-foreground"
+                    >
+                      {label}
+                      <ColumnResize
+                        label={label}
+                        width={width(key)}
+                        onChange={(value) =>
+                          setWidths((current) => ({ ...current, [key]: value }))
+                        }
+                      />
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            {groups.map((group) => (
+              <tbody key={group.id}>
+                <tr>
+                  <th
+                    scope="rowgroup"
+                    colSpan={columns.length + Number(editable) + 1}
+                    className="bg-muted/40 p-3 font-medium"
+                  >
+                    {display.groupBy === "priority"
+                      ? getPriorityLabel(group.name)
+                      : group.name}{" "}
+                    <span className="text-muted-foreground">
+                      {group.tasks.length}
+                    </span>
+                  </th>
+                </tr>
+                {group.tasks.map((task) => (
+                  <tr key={task.id} className="border-b hover:bg-accent/40">
+                    {editable && (
+                      <td className="px-3">
+                        <input
+                          type="checkbox"
+                          disabled={busy}
+                          aria-label={t("parity:collections.selectRow", {
+                            name: task.title,
+                          })}
+                          checked={selection.selected.includes(task.id)}
+                          onChange={() => selection.toggle(task.id)}
+                        />
+                      </td>
+                    )}
+                    <td className="p-3">
+                      <Link
+                        className="block truncate text-sm font-medium"
+                        to="/dashboard/workspace/$workspaceId/project/$projectId/task/$taskId"
+                        params={{
+                          workspaceId,
+                          projectId: task.projectId,
+                          taskId: task.id,
+                        }}
+                      >
+                        {task.title}
+                      </Link>
+                    </td>
+                    {display.properties.map((key) => (
+                      <td
+                        key={key}
+                        className="truncate p-3 text-muted-foreground"
+                      >
+                        {key === "status" ? (
+                          <span className="inline-flex items-center gap-2">
+                            <PlanningStatusIcon status={task.category} />
+                            {task.statusName}
+                          </span>
+                        ) : (
+                          property(task, key)
+                        )}
+                      </td>
+                    ))}
+                    <td className="p-1">
+                      <FavoriteButton
+                        workspaceId={workspaceId}
+                        kind="task"
+                        targetId={task.id}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            ))}
+          </table>
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={

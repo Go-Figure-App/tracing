@@ -5570,7 +5570,10 @@
 			"layout": "Layout",
 			"noHealthUpdates": "Keine Updates",
 			"issues": "Issues",
-			"clear": "Datum entfernen"
+			"clear": "Datum entfernen",
+			"editDescription": "Beschreibung bearbeiten",
+			"manageInitiatives": "Initiativen verwalten",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5923,7 +5926,21 @@
 			"deleteWarning": "Dieses Team löschen? Alle Projekte und Aufgaben bleiben erhalten und werden keinem Team zugeordnet.",
 			"notFound": "Team nicht gefunden",
 			"empty": "Noch keine Teams",
-			"counts": "{{members}} Mitglieder · {{projects}} Projekte"
+			"counts": "{{members}} Mitglieder · {{projects}} Projekte",
+			"keyHint": "Verwende 2–5 Großbuchstaben von A bis Z, etwa PROD oder MKT. Schlüssel müssen in diesem Arbeitsbereich eindeutig sein."
+		},
+		"collections": {
+			"addInitiative": "Initiative hinzufügen",
+			"bulkEdit": "Mehrere bearbeiten",
+			"issue": "Aufgabe",
+			"partialFailure": "{{count}} Elemente konnten nicht aktualisiert werden. Prüfe die verbleibende Auswahl und versuche es erneut.",
+			"removeInitiative": "Initiative entfernen",
+			"resizeColumn": "Spaltenbreite von {{name}} ändern",
+			"selectAll": "Alle sichtbaren Zeilen auswählen",
+			"selected": "{{count}} ausgewählt",
+			"selectRow": "{{name}} auswählen",
+			"chooseStatus": "Wähle einen gemeinsamen Status der ausgewählten Projekte",
+			"taskPartialFailure": "{{count}} Elemente wurden nicht aktualisiert. Prüfe die Auswahl vor einem erneuten Versuch; einige Elemente wurden möglicherweise bereits aktualisiert."
 		}
 	}
 }

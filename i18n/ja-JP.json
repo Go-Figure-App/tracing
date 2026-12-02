@@ -5478,7 +5478,10 @@
 			"layout": "レイアウト",
 			"noHealthUpdates": "更新なし",
 			"issues": "課題",
-			"clear": "日付をクリア"
+			"clear": "日付をクリア",
+			"editDescription": "説明を編集",
+			"manageInitiatives": "イニシアチブを管理",
+			"team": "チーム"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,21 @@
 			"deleteWarning": "このチームを削除しますか？すべてのプロジェクトと課題は保持され、チームなしになります。",
 			"notFound": "チームが見つかりません",
 			"empty": "チームはまだありません",
-			"counts": "メンバー {{members}} 人 · プロジェクト {{projects}} 件"
+			"counts": "メンバー {{members}} 人 · プロジェクト {{projects}} 件",
+			"keyHint": "PROD や MKT など、A〜Z の大文字を2〜5文字使用してください。キーはこのワークスペース内で一意である必要があります。"
+		},
+		"collections": {
+			"addInitiative": "イニシアチブを追加",
+			"bulkEdit": "一括編集",
+			"issue": "課題",
+			"partialFailure": "{{count}} 件を更新できませんでした。残りの選択項目を確認して再試行してください。",
+			"removeInitiative": "イニシアチブを解除",
+			"resizeColumn": "{{name}} 列の幅を変更",
+			"selectAll": "表示中のすべての行を選択",
+			"selected": "{{count}} 件を選択中",
+			"selectRow": "{{name}} を選択",
+			"chooseStatus": "選択したプロジェクトに共通するステータスを選択",
+			"taskPartialFailure": "{{count}} 件が更新されませんでした。再試行する前に選択項目を確認してください。一部はすでに更新されている可能性があります。"
 		}
 	}
 }

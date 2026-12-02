@@ -3,6 +3,8 @@ import { HTTPException } from "hono/http-exception";
 import db from "../../database";
 import { projectTable, userTable } from "../../database/schema";
 import {
+  initiativeProjectTable,
+  initiativeTable,
   projectExtTable,
   projectMilestoneTable,
 } from "../../database/schema-parity";
@@ -58,9 +60,39 @@ export async function projectSummaries(
     estimatesEnabled(who.workspaceId),
     latestUpdates("project", projectIds),
   ]);
+  const initiativeLinks =
+    enabledFeatures().includes("initiatives") && projectIds.length
+      ? await db
+          .select({
+            projectId: initiativeProjectTable.projectId,
+            id: initiativeTable.id,
+            name: initiativeTable.name,
+            color: initiativeTable.color,
+            archivedAt: initiativeTable.archivedAt,
+          })
+          .from(initiativeProjectTable)
+          .innerJoin(
+            initiativeTable,
+            eq(initiativeTable.id, initiativeProjectTable.initiativeId),
+          )
+          .where(
+            and(
+              inArray(initiativeProjectTable.projectId, projectIds),
+              eq(initiativeTable.workspaceId, who.workspaceId),
+            ),
+          )
+          .orderBy(asc(initiativeTable.position), asc(initiativeTable.id))
+      : [];
   const latest = new Map(updates.map((update) => [update.parentId, update]));
   return rows.map(({ teamId, ...row }) => ({
     ...row,
+    ...(enabledFeatures().includes("initiatives")
+      ? {
+          initiatives: initiativeLinks
+            .filter((link) => link.projectId === row.id)
+            .map(({ projectId: _projectId, ...initiative }) => initiative),
+        }
+      : {}),
     ...(teams ? { teamId } : {}),
     status: row.status ?? ("backlog" as const),
     health: row.health ?? ("on_track" as const),

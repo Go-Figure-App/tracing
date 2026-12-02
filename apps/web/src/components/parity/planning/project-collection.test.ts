@@ -67,3 +67,22 @@ it("orders urgent work first, missing dates last and point-based progress consis
     "C",
   ]);
 });
+
+it("treats selected statuses as OR and combines them with search", () => {
+  const rows = [
+    project("A", { status: "planned" }),
+    project("B", { status: "started" }),
+    project("C", { status: "completed" }),
+  ];
+  expect(
+    selectProjects(rows, "", ["planned", "started"], "name").map(
+      (row) => row.id,
+    ),
+  ).toEqual(["A", "B"]);
+  expect(
+    selectProjects(rows, "b", ["planned", "started"], "name").map(
+      (row) => row.id,
+    ),
+  ).toEqual(["B"]);
+  expect(selectProjects(rows, "", [], "name")).toHaveLength(3);
+});

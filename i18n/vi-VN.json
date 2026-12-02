@@ -5478,7 +5478,10 @@
 			"layout": "Bố cục",
 			"noHealthUpdates": "Chưa có cập nhật",
 			"issues": "Vấn đề",
-			"clear": "Xóa ngày"
+			"clear": "Xóa ngày",
+			"editDescription": "Chỉnh sửa mô tả",
+			"manageInitiatives": "Quản lý sáng kiến",
+			"team": "Nhóm"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,21 @@
 			"deleteWarning": "Xóa nhóm này? Mọi dự án và công việc sẽ được giữ lại và chuyển thành không có nhóm.",
 			"notFound": "Không tìm thấy nhóm",
 			"empty": "Chưa có nhóm",
-			"counts": "{{members}} thành viên · {{projects}} dự án"
+			"counts": "{{members}} thành viên · {{projects}} dự án",
+			"keyHint": "Dùng 2–5 chữ cái viết hoa từ A đến Z, ví dụ PROD hoặc MKT. Khóa phải là duy nhất trong không gian làm việc này."
+		},
+		"collections": {
+			"addInitiative": "Thêm sáng kiến",
+			"bulkEdit": "Chỉnh sửa hàng loạt",
+			"issue": "Công việc",
+			"partialFailure": "Không thể cập nhật {{count}} mục. Kiểm tra các mục còn được chọn và thử lại.",
+			"removeInitiative": "Gỡ sáng kiến",
+			"resizeColumn": "Đổi độ rộng cột {{name}}",
+			"selectAll": "Chọn tất cả các hàng đang hiển thị",
+			"selected": "Đã chọn {{count}}",
+			"selectRow": "Chọn {{name}}",
+			"chooseStatus": "Chọn trạng thái chung cho các dự án đã chọn",
+			"taskPartialFailure": "{{count}} mục chưa được cập nhật. Kiểm tra các mục đã chọn trước khi thử lại; một số mục có thể đã được cập nhật."
 		}
 	}
 }

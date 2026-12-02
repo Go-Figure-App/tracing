@@ -2,6 +2,7 @@
 // in one request (GET /workspace/{id}/capabilities) with the same rules it
 // enforces, so custom workspace roles behave the same in the UI and the API.
 export const workspaceCapabilities = {
+  readWorkspace: { workspace: ["read"] },
   manageProjects: { project: ["create", "update", "delete"] },
   createProjects: { project: ["create"] },
   updateProjects: { project: ["update"] },

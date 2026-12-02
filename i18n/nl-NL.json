@@ -5570,7 +5570,10 @@
 			"layout": "Indeling",
 			"noHealthUpdates": "Geen updates",
 			"issues": "Issues",
-			"clear": "Datum wissen"
+			"clear": "Datum wissen",
+			"editDescription": "Beschrijving bewerken",
+			"manageInitiatives": "Initiatieven beheren",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5923,7 +5926,21 @@
 			"deleteWarning": "Dit team verwijderen? Alle projecten en taken blijven behouden en worden aan geen team toegewezen.",
 			"notFound": "Team niet gevonden",
 			"empty": "Nog geen teams",
-			"counts": "{{members}} leden · {{projects}} projecten"
+			"counts": "{{members}} leden · {{projects}} projecten",
+			"keyHint": "Gebruik 2–5 hoofdletters van A tot Z, bijvoorbeeld PROD of MKT. Sleutels moeten uniek zijn binnen deze werkruimte."
+		},
+		"collections": {
+			"addInitiative": "Initiatief toevoegen",
+			"bulkEdit": "Meerdere bewerken",
+			"issue": "Taak",
+			"partialFailure": "{{count}} items konden niet worden bijgewerkt. Controleer de resterende selectie en probeer het opnieuw.",
+			"removeInitiative": "Initiatief verwijderen",
+			"resizeColumn": "Kolombreedte van {{name}} aanpassen",
+			"selectAll": "Alle zichtbare rijen selecteren",
+			"selected": "{{count}} geselecteerd",
+			"selectRow": "{{name}} selecteren",
+			"chooseStatus": "Kies een status die alle geselecteerde projecten delen",
+			"taskPartialFailure": "{{count}} items zijn niet bijgewerkt. Controleer de selectie voordat je het opnieuw probeert; sommige items zijn mogelijk al bijgewerkt."
 		}
 	}
 }

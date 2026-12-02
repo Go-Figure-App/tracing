@@ -1,3 +1,5 @@
+import { ProjectTeamPicker } from "../teams/project-team-picker";
+import { InitiativePill } from "./initiative-pill";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import icons from "@/constants/project-icons";
@@ -13,7 +15,7 @@ export function ProjectsBoard({
 }: {
   projects: ProjectSummary[];
   columns: ProjectColumn[];
-  status: string;
+  status: string | string[];
 }) {
   const { t, i18n } = useTranslation();
   const labels = usePlanningLabels();
@@ -21,7 +23,11 @@ export function ProjectsBoard({
   return (
     <div className="flex h-full items-start gap-5 overflow-auto px-5 py-3">
       {projectStatuses
-        .filter((value) => !status || value === status)
+        .filter((value) =>
+          Array.isArray(status)
+            ? !status.length || status.includes(value)
+            : !status || value === status,
+        )
         .map((value) => {
           const items = projects.filter((project) => project.status === value);
           return (
@@ -59,6 +65,24 @@ export function ProjectsBoard({
                       />
                       <span className="truncate">{project.name}</span>
                     </Link>
+                    {columns.includes("team") && (
+                      <ProjectTeamPicker
+                        workspaceId={project.workspaceId}
+                        projectId={project.id}
+                        teamId={project.teamId}
+                      />
+                    )}
+                    {columns.includes("initiatives") && (
+                      <div className="flex flex-wrap gap-1">
+                        {project.initiatives?.map((initiative) => (
+                          <InitiativePill
+                            key={initiative.id}
+                            workspaceId={project.workspaceId}
+                            initiative={initiative}
+                          />
+                        ))}
+                      </div>
+                    )}
                     {columns.includes("health") && (
                       <HealthBadge
                         health={project.latestUpdate ? project.health : null}

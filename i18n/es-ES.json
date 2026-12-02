@@ -5663,7 +5663,10 @@
 			"layout": "Diseño",
 			"noHealthUpdates": "Sin actualizaciones",
 			"issues": "Incidencias",
-			"clear": "Eliminar fecha"
+			"clear": "Eliminar fecha",
+			"editDescription": "Editar descripción",
+			"manageInitiatives": "Gestionar iniciativas",
+			"team": "Equipo"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6018,7 +6021,21 @@
 			"deleteWarning": "¿Eliminar este equipo? Se conservarán todos los proyectos y tareas y quedarán sin equipo.",
 			"notFound": "Equipo no encontrado",
 			"empty": "Todavía no hay equipos",
-			"counts": "{{members}} miembros · {{projects}} proyectos"
+			"counts": "{{members}} miembros · {{projects}} proyectos",
+			"keyHint": "Usa entre 2 y 5 letras mayúsculas de la A a la Z, por ejemplo PROD o MKT. Las claves deben ser únicas en este espacio de trabajo."
+		},
+		"collections": {
+			"addInitiative": "Añadir iniciativa",
+			"bulkEdit": "Edición masiva",
+			"issue": "Tarea",
+			"partialFailure": "No se pudieron actualizar {{count}} elementos. Revisa la selección restante e inténtalo de nuevo.",
+			"removeInitiative": "Quitar iniciativa",
+			"resizeColumn": "Cambiar el ancho de la columna {{name}}",
+			"selectAll": "Seleccionar todas las filas visibles",
+			"selected": "{{count}} seleccionados",
+			"selectRow": "Seleccionar {{name}}",
+			"chooseStatus": "Elige un estado común a los proyectos seleccionados",
+			"taskPartialFailure": "No se actualizaron {{count}} elementos. Revisa los elementos seleccionados antes de reintentar; algunos podrían haberse actualizado ya."
 		}
 	}
 }

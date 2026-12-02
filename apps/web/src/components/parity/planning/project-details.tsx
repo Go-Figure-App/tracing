@@ -72,7 +72,11 @@ export function ProjectDetails({
           />
         </div>
         <div className="mt-4">
-          <ProjectInitiatives workspaceId={workspaceId} projectId={projectId} />
+          <ProjectInitiatives
+            workspaceId={workspaceId}
+            projectId={projectId}
+            initiatives={project.initiatives ?? []}
+          />
         </div>
       </details>
       <details open className="p-4">

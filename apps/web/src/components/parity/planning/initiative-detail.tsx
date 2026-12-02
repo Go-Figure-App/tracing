@@ -1,3 +1,4 @@
+import { IssuesBrowser } from "../views/issues-browser";
 import { FavoriteButton } from "../views/favorite-button";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -45,7 +46,9 @@ export function InitiativeDetail({
   const client = useQueryClient();
   const navigate = useNavigate();
   const enabled = usePlanningEnabled("initiatives");
+  const issuesEnabled = usePlanningEnabled("views");
   const { canUpdateProjects, canManageSettings } = useWorkspacePermission();
+  const [tab, setTab] = useState<"overview" | "issues">("overview");
   const [team, setTeam] = useState("");
   const [editing, setEditing] = useState(false);
   const [linking, setLinking] = useState(false);
@@ -100,9 +103,19 @@ export function InitiativeDetail({
             <ArrowLeft aria-hidden="true" className="size-3.5" />
             {t("parity:planning.initiatives")}
           </Link>
-          <span className="rounded-full bg-muted px-3 py-1.5 text-xs">
-            {t("parity:planning.overview")}
-          </span>
+          {(["overview", "issues"] as const)
+            .filter((value) => value !== "issues" || issuesEnabled)
+            .map((value) => (
+              <Button
+                key={value}
+                size="sm"
+                variant={tab === value ? "secondary" : "ghost"}
+                aria-pressed={tab === value}
+                onClick={() => setTab(value)}
+              >
+                {t(`parity:planning.${value}`)}
+              </Button>
+            ))}
         </nav>
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-5xl space-y-8 px-5 py-8 sm:px-10">
@@ -128,7 +141,7 @@ export function InitiativeDetail({
               <>
                 <header className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h1 className="min-w-0 flex-1 break-words text-2xl font-semibold tracking-tight">
+                    <h1 className="w-full min-w-0 break-words text-2xl font-semibold tracking-tight sm:w-auto sm:flex-1">
                       <Target
                         aria-hidden="true"
                         className="mb-4 size-8 rounded-lg bg-muted p-1.5 text-muted-foreground"
@@ -199,86 +212,104 @@ export function InitiativeDetail({
                     {archive.error?.message ?? unlink.error?.message}
                   </p>
                 )}
-                <div className="flex flex-col gap-8">
-                  <aside className="flex flex-wrap items-start gap-8 border-y border-border/60 py-4">
-                    <ProgressMeter progress={initiative.progress} />
-                    <dl className="grid grid-cols-[auto_auto] gap-x-5 gap-y-3 text-xs">
-                      <dt className="text-muted-foreground">
-                        {t("parity:planning.owner")}
-                      </dt>
-                      <dd>
-                        {initiative.ownerName ?? t("parity:planning.noOwner")}
-                      </dd>
-                      <dt className="text-muted-foreground">
-                        {t("parity:planning.targetDate")}
-                      </dt>
-                      <dd>
-                        {initiative.targetDate
-                          ? formatDateMedium(
-                              new Date(`${initiative.targetDate}T12:00:00`),
-                            )
-                          : t("parity:planning.noDate")}
-                      </dd>
-                    </dl>
-                  </aside>
-                  <div className="min-w-0 space-y-9">
-                    <section className="space-y-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-sm font-semibold">
-                          {t("parity:planning.linkedProjects")}
-                        </h2>
-                        {canUpdateProjects() && !initiative.archivedAt && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => setLinking(true)}
-                          >
-                            <Plus className="size-3.5" />
-                            {t("parity:planning.linkProject")}
-                          </Button>
-                        )}
-                      </div>
-                      {initiative.projects.length === 0 && (
-                        <p className="text-sm text-muted-foreground">
-                          {t("parity:planning.noProjects")}
-                        </p>
-                      )}
-
-                      <TeamFilter
-                        workspaceId={workspaceId}
-                        value={team}
-                        onChange={setTeam}
-                      />
-                      <ProjectsTable
-                        projects={initiative.projects}
-                        groupBy="status"
-                        columns={["health", "lead", "progress", "status"]}
-                        actions={
-                          canUpdateProjects() && !initiative.archivedAt
-                            ? (project) => (
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  aria-label={t(
-                                    "parity:planning.unlinkProject",
-                                  )}
-                                  disabled={unlink.isPending}
-                                  onClick={() => unlink.mutate(project.id)}
-                                >
-                                  <X className="size-3.5" />
-                                </Button>
+                {tab === "issues" ? (
+                  <IssuesBrowser
+                    key={initiativeId}
+                    workspaceId={workspaceId}
+                    initiativeId={initiativeId}
+                    teamId={team || undefined}
+                  />
+                ) : null}
+                <div hidden={tab === "issues"}>
+                  <div className="flex flex-col gap-8">
+                    <aside className="flex flex-wrap items-start gap-8 border-y border-border/60 py-4">
+                      <ProgressMeter progress={initiative.progress} />
+                      <dl className="grid grid-cols-[auto_auto] gap-x-5 gap-y-3 text-xs">
+                        <dt className="text-muted-foreground">
+                          {t("parity:planning.owner")}
+                        </dt>
+                        <dd>
+                          {initiative.ownerName ?? t("parity:planning.noOwner")}
+                        </dd>
+                        <dt className="text-muted-foreground">
+                          {t("parity:planning.targetDate")}
+                        </dt>
+                        <dd>
+                          {initiative.targetDate
+                            ? formatDateMedium(
+                                new Date(`${initiative.targetDate}T12:00:00`),
                               )
-                            : undefined
+                            : t("parity:planning.noDate")}
+                        </dd>
+                      </dl>
+                    </aside>
+                    <div className="min-w-0 space-y-9">
+                      <section className="space-y-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <h2 className="text-sm font-semibold">
+                            {t("parity:planning.linkedProjects")}
+                          </h2>
+                          {canUpdateProjects() && !initiative.archivedAt && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => setLinking(true)}
+                            >
+                              <Plus className="size-3.5" />
+                              {t("parity:planning.linkProject")}
+                            </Button>
+                          )}
+                        </div>
+                        {initiative.projects.length === 0 && (
+                          <p className="text-sm text-muted-foreground">
+                            {t("parity:planning.noProjects")}
+                          </p>
+                        )}
+
+                        <TeamFilter
+                          workspaceId={workspaceId}
+                          value={team}
+                          onChange={setTeam}
+                        />
+                        <ProjectsTable
+                          projects={initiative.projects}
+                          groupBy="status"
+                          columns={[
+                            "team",
+                            "health",
+                            "lead",
+                            "progress",
+                            "status",
+                          ]}
+                          actions={
+                            canUpdateProjects() && !initiative.archivedAt
+                              ? (project) => (
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label={t(
+                                      "parity:planning.unlinkProject",
+                                    )}
+                                    disabled={unlink.isPending}
+                                    onClick={() => unlink.mutate(project.id)}
+                                  >
+                                    <X className="size-3.5" />
+                                  </Button>
+                                )
+                              : undefined
+                          }
+                        />
+                      </section>
+                      <UpdateFeed
+                        key={initiativeId}
+                        parentType="initiative"
+                        parentId={initiativeId}
+                        canUpdate={
+                          canUpdateProjects() && !initiative.archivedAt
                         }
+                        initialHealth={initiative.health}
                       />
-                    </section>
-                    <UpdateFeed
-                      key={initiativeId}
-                      parentType="initiative"
-                      parentId={initiativeId}
-                      canUpdate={canUpdateProjects() && !initiative.archivedAt}
-                      initialHealth={initiative.health}
-                    />
+                    </div>
                   </div>
                 </div>
                 {editing && (

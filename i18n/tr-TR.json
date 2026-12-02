@@ -5570,7 +5570,10 @@
 			"layout": "Düzen",
 			"noHealthUpdates": "Güncelleme yok",
 			"issues": "Sorunlar",
-			"clear": "Tarihi temizle"
+			"clear": "Tarihi temizle",
+			"editDescription": "Açıklamayı düzenle",
+			"manageInitiatives": "Girişimleri yönet",
+			"team": "Takım"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5923,7 +5926,21 @@
 			"deleteWarning": "Bu takım silinsin mi? Tüm projeler ve işler korunur ve takımsız kalır.",
 			"notFound": "Takım bulunamadı",
 			"empty": "Henüz takım yok",
-			"counts": "{{members}} üye · {{projects}} proje"
+			"counts": "{{members}} üye · {{projects}} proje",
+			"keyHint": "PROD veya MKT gibi A–Z arası 2–5 büyük harf kullanın. Anahtarlar bu çalışma alanında benzersiz olmalıdır."
+		},
+		"collections": {
+			"addInitiative": "Girişim ekle",
+			"bulkEdit": "Toplu düzenleme",
+			"issue": "Görev",
+			"partialFailure": "{{count}} öğe güncellenemedi. Kalan seçimi kontrol edip yeniden deneyin.",
+			"removeInitiative": "Girişimi kaldır",
+			"resizeColumn": "{{name}} sütununun genişliğini değiştir",
+			"selectAll": "Görünen tüm satırları seç",
+			"selected": "{{count}} seçildi",
+			"selectRow": "{{name}} seç",
+			"chooseStatus": "Seçili projelerin ortak bir durumunu seçin",
+			"taskPartialFailure": "{{count}} öğe güncellenmedi. Yeniden denemeden önce seçili öğeleri kontrol edin; bazıları zaten güncellenmiş olabilir."
 		}
 	}
 }

@@ -59,7 +59,9 @@ async function saveProjectProperty(
   date = false,
 ) {
   await page.getByRole("button", { name: new RegExp(`^${label}:`) }).click();
-  const input = page.getByLabel(label, { exact: true });
+  const input = date
+    ? page.getByLabel(label, { exact: true })
+    : page.getByRole("combobox", { name: label, exact: true });
   await expect(input).toBeEnabled();
   if (date) await input.fill(value);
   else await input.selectOption(value);

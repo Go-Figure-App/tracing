@@ -27,11 +27,13 @@ export function IssuesBrowser({
   view,
   resetVersion = 0,
   teamId,
+  initiativeId,
 }: {
   workspaceId: string;
   view?: SavedView;
   resetVersion?: number;
   teamId?: string;
+  initiativeId?: string;
 }) {
   const { t } = useTranslation();
   const client = useQueryClient();
@@ -48,7 +50,12 @@ export function IssuesBrowser({
   const deferredSearch = useDeferredValue(search);
   const [savingCopy, setSavingCopy] = useState(false);
   const filters = draftFilters ?? view?.filters ?? [];
-  const display = draftDisplay ?? view?.display ?? defaultDisplay;
+  const display =
+    draftDisplay ??
+    view?.display ??
+    (initiativeId
+      ? { ...defaultDisplay, groupBy: "project" as const }
+      : defaultDisplay);
   const projectFilter = filters.find(
     (filter) =>
       filter.field === "project" &&
@@ -64,9 +71,21 @@ export function IssuesBrowser({
     view?.projectId ?? filteredProjectId,
   );
 
-  const scopedFilters: ViewFilters = teamId
-    ? [...filters, { field: "team", operator: "is", values: [teamId] }]
-    : filters;
+  const scopedFilters: ViewFilters = [
+    ...filters,
+    ...(teamId
+      ? [{ field: "team" as const, operator: "is" as const, values: [teamId] }]
+      : []),
+    ...(initiativeId
+      ? [
+          {
+            field: "initiative" as const,
+            operator: "is" as const,
+            values: [initiativeId],
+          },
+        ]
+      : []),
+  ];
   const valid = validFilters(scopedFilters);
   const query = useInfiniteQuery({
     queryKey: [
@@ -80,6 +99,7 @@ export function IssuesBrowser({
       deferredSearch,
       view?.projectId,
       teamId,
+      initiativeId,
     ],
     queryFn: ({ pageParam }) =>
       getWorkspaceTasks(workspaceId, {
@@ -162,7 +182,7 @@ export function IssuesBrowser({
         </Button>
       </div>
       <FilterBuilder
-        limit={teamId ? 29 : 30}
+        limit={30 - Number(Boolean(teamId)) - Number(Boolean(initiativeId))}
         filters={filters}
         onChange={setFilters}
         options={options.isError ? undefined : options.data}

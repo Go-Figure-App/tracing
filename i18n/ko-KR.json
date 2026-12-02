@@ -5478,7 +5478,10 @@
 			"layout": "레이아웃",
 			"noHealthUpdates": "업데이트 없음",
 			"issues": "이슈",
-			"clear": "날짜 지우기"
+			"clear": "날짜 지우기",
+			"editDescription": "설명 편집",
+			"manageInitiatives": "이니셔티브 관리",
+			"team": "팀"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,21 @@
 			"deleteWarning": "이 팀을 삭제할까요? 모든 프로젝트와 이슈는 유지되며 팀 없음으로 변경됩니다.",
 			"notFound": "팀을 찾을 수 없습니다",
 			"empty": "아직 팀이 없습니다",
-			"counts": "멤버 {{members}}명 · 프로젝트 {{projects}}개"
+			"counts": "멤버 {{members}}명 · 프로젝트 {{projects}}개",
+			"keyHint": "PROD 또는 MKT처럼 A–Z 대문자 2~5자를 사용하세요. 키는 이 워크스페이스에서 고유해야 합니다."
+		},
+		"collections": {
+			"addInitiative": "이니셔티브 추가",
+			"bulkEdit": "일괄 편집",
+			"issue": "이슈",
+			"partialFailure": "{{count}}개 항목을 업데이트하지 못했습니다. 남은 선택 항목을 확인하고 다시 시도하세요.",
+			"removeInitiative": "이니셔티브 연결 해제",
+			"resizeColumn": "{{name}} 열 너비 조정",
+			"selectAll": "표시된 모든 행 선택",
+			"selected": "{{count}}개 선택됨",
+			"selectRow": "{{name}} 선택",
+			"chooseStatus": "선택한 프로젝트에 공통으로 있는 상태를 선택하세요",
+			"taskPartialFailure": "{{count}}개 항목이 업데이트되지 않았습니다. 다시 시도하기 전에 선택 항목을 확인하세요. 일부는 이미 업데이트되었을 수 있습니다."
 		}
 	}
 }

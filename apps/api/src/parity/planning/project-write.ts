@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { HTTPException } from "hono/http-exception";
 import db from "../../database";
+import { projectTable } from "../../database/schema";
 import { projectExtTable } from "../../database/schema-parity";
 import { publishEvent } from "../../events";
 import { assertAssignableUser } from "../../utils/assert-assignable-user";
@@ -39,11 +40,23 @@ export async function updateProjectPlan(
         message: "Target date cannot precede the start date",
       });
     if (Object.values(input).every((value) => value === undefined)) return;
-    await tx
-      .insert(projectExtTable)
-      .values({ projectId, ...input })
-      .onConflictDoUpdate({ target: projectExtTable.projectId, set: input });
+    const { description, ...properties } = input;
+    if (description !== undefined)
+      await tx
+        .update(projectTable)
+        .set({ description })
+        .where(eq(projectTable.id, projectId));
+    if (Object.values(properties).some((value) => value !== undefined))
+      await tx
+        .insert(projectExtTable)
+        .values({ projectId, ...properties })
+        .onConflictDoUpdate({
+          target: projectExtTable.projectId,
+          set: properties,
+        });
   });
+  if (input.description !== undefined)
+    await publishEvent("project.updated", { projectId });
   if (input.teamId !== undefined)
     await publishTeamEvent(who.workspaceId, "PROJECT_TEAM_UPDATED");
   await publishEvent("parity.workspace_updated", {

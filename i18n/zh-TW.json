@@ -5478,7 +5478,10 @@
 			"layout": "版面配置",
 			"noHealthUpdates": "暫無更新",
 			"issues": "事項",
-			"clear": "清除日期"
+			"clear": "清除日期",
+			"editDescription": "編輯描述",
+			"manageInitiatives": "管理計畫",
+			"team": "團隊"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,21 @@
 			"deleteWarning": "刪除此團隊？所有專案和任務都會保留，並設為無團隊。",
 			"notFound": "找不到團隊",
 			"empty": "尚無團隊",
-			"counts": "{{members}} 位成員 · {{projects}} 個專案"
+			"counts": "{{members}} 位成員 · {{projects}} 個專案",
+			"keyHint": "請使用 2–5 個 A–Z 大寫字母，例如 PROD 或 MKT。識別碼必須在此工作區內唯一。"
+		},
+		"collections": {
+			"addInitiative": "新增計畫",
+			"bulkEdit": "批次編輯",
+			"issue": "任務",
+			"partialFailure": "無法更新 {{count}} 項。請檢查剩餘選項後重試。",
+			"removeInitiative": "移除計畫",
+			"resizeColumn": "調整 {{name}} 欄的寬度",
+			"selectAll": "選取所有可見列",
+			"selected": "已選取 {{count}} 項",
+			"selectRow": "選取 {{name}}",
+			"chooseStatus": "選擇所選專案共有的狀態",
+			"taskPartialFailure": "{{count}} 項未更新。重試前請檢查所選項目，部分項目可能已更新。"
 		}
 	}
 }
