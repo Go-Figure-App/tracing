@@ -5478,7 +5478,10 @@
 			"layout": "Tata letak",
 			"noHealthUpdates": "Belum ada pembaruan",
 			"issues": "Isu",
-			"clear": "Hapus tanggal"
+			"clear": "Hapus tanggal",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,20 @@
 			"deleteWarning": "Hapus tim ini? Semua proyek dan tugas akan dipertahankan dan menjadi tanpa tim.",
 			"notFound": "Tim tidak ditemukan",
 			"empty": "Belum ada tim",
-			"counts": "{{members}} anggota · {{projects}} proyek"
+			"counts": "{{members}} anggota · {{projects}} proyek",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

@@ -5808,7 +5808,10 @@
 			"layout": "Макет",
 			"noHealthUpdates": "Нет обновлений",
 			"issues": "Задачи",
-			"clear": "Очистить дату"
+			"clear": "Очистить дату",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6165,7 +6168,20 @@
 			"deleteWarning": "Удалить эту команду? Все проекты и задачи сохранятся и останутся без команды.",
 			"notFound": "Команда не найдена",
 			"empty": "Команд пока нет",
-			"counts": "{{members}} участников · {{projects}} проектов"
+			"counts": "{{members}} участников · {{projects}} проектов",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

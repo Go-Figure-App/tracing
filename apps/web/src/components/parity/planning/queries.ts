@@ -20,8 +20,14 @@ export function usePlanningEnabled(
 }
 export async function refreshPlanning(client: QueryClient) {
   await Promise.all(
-    ["parity", "activities", "task", "projects"].map((key) =>
-      client.invalidateQueries({ queryKey: [key] }),
-    ),
+    [
+      "parity",
+      "activities",
+      "task",
+      "tasks",
+      "projects",
+      "assigned-tasks",
+      "workspace-activity",
+    ].map((key) => client.invalidateQueries({ queryKey: [key] })),
   );
 }

@@ -952,3 +952,47 @@ it("pages past more than 500 denied leads and reuses role checks within the tick
   expect(notifications).toHaveLength(1);
   expect(notifications[0].userId).toBe("zzz-eligible");
 });
+
+it("edits and clears descriptions without overwriting other project fields", async () => {
+  const c = await setup();
+  const before = await db.query.projectTable.findFirst({
+    where: eq(schema.projectTable.id, c.alpha.id),
+  });
+  await c.send(`project-plan/${c.alpha.id}`, "PUT", {
+    description: "Updated **description**",
+  });
+  expect(await c.send(`project-plan/${c.alpha.id}`)).toMatchObject({
+    description: "Updated **description**",
+  });
+  const after = await db.query.projectTable.findFirst({
+    where: eq(schema.projectTable.id, c.alpha.id),
+  });
+  expect(after).toMatchObject({
+    name: before?.name,
+    slug: before?.slug,
+    isPublic: before?.isPublic,
+  });
+  await c.send(`project-plan/${c.alpha.id}`, "PUT", { description: "" });
+  expect(await c.send(`project-plan/${c.alpha.id}`)).toMatchObject({
+    description: "",
+  });
+});
+it("returns initiative pills only for authorized projects and honors feature gating", async () => {
+  const c = await setup();
+  const initiative = await c.send(`initiative/${c.workspace.id}`, "POST", {
+    name: "Launch",
+    color: "#2563eb",
+  });
+  await c.send(
+    `initiative/item/${initiative.id}/project/${c.alpha.id}`,
+    "POST",
+    {},
+  );
+  expect(await c.send(`project-plan/${c.alpha.id}`)).toMatchObject({
+    initiatives: [{ id: initiative.id, name: "Launch", color: "#2563eb" }],
+  });
+  vi.stubEnv("PARITY_FEATURES", "projects");
+  expect(await c.send(`project-plan/${c.alpha.id}`)).not.toHaveProperty(
+    "initiatives",
+  );
+});

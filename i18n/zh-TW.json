@@ -5478,7 +5478,10 @@
 			"layout": "版面配置",
 			"noHealthUpdates": "暫無更新",
 			"issues": "事項",
-			"clear": "清除日期"
+			"clear": "清除日期",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,20 @@
 			"deleteWarning": "刪除此團隊？所有專案和任務都會保留，並設為無團隊。",
 			"notFound": "找不到團隊",
 			"empty": "尚無團隊",
-			"counts": "{{members}} 位成員 · {{projects}} 個專案"
+			"counts": "{{members}} 位成員 · {{projects}} 個專案",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

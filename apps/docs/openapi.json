@@ -25189,6 +25189,41 @@
                             "minLength": 1,
                             "maxLength": 128
                           },
+                          "initiatives": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "archivedAt": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "archivedAt"
+                              ]
+                            }
+                          },
                           "id": {
                             "type": "string",
                             "minLength": 1,
@@ -25508,6 +25543,41 @@
                       ],
                       "minLength": 1,
                       "maxLength": 128
+                    },
+                    "initiatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "color": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "archivedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "color",
+                          "archivedAt"
+                        ]
+                      }
                     },
                     "id": {
                       "type": "string",
@@ -25894,6 +25964,10 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "description": {
+                    "type": "string",
+                    "maxLength": 50000
+                  },
                   "teamId": {
                     "type": [
                       "string",
@@ -25966,6 +26040,41 @@
                       ],
                       "minLength": 1,
                       "maxLength": 128
+                    },
+                    "initiatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 128
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "color": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "archivedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "color",
+                          "archivedAt"
+                        ]
+                      }
                     },
                     "id": {
                       "type": "string",
@@ -27903,6 +28012,41 @@
                             "minLength": 1,
                             "maxLength": 128
                           },
+                          "initiatives": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "archivedAt": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "archivedAt"
+                              ]
+                            }
+                          },
                           "id": {
                             "type": "string",
                             "minLength": 1,
@@ -28433,6 +28577,41 @@
                             ],
                             "minLength": 1,
                             "maxLength": 128
+                          },
+                          "initiatives": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "archivedAt": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "archivedAt"
+                              ]
+                            }
                           },
                           "id": {
                             "type": "string",
@@ -29013,6 +29192,41 @@
                             ],
                             "minLength": 1,
                             "maxLength": 128
+                          },
+                          "initiatives": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 128
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "color": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "archivedAt": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "format": "date-time"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "color",
+                                "archivedAt"
+                              ]
+                            }
                           },
                           "id": {
                             "type": "string",

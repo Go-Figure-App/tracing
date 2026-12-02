@@ -1,32 +1,42 @@
-import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
-import { Target } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { getRoadmap } from "@/fetchers/parity/roadmap";
-import { usePlanningEnabled } from "./queries";
-
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  linkInitiativeProject,
+  unlinkInitiativeProject,
+} from "@/fetchers/parity/initiatives";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
+import type { ProjectSummary } from "./project-collection";
+import { refreshPlanning } from "./queries";
+import { useInitiativeOptions } from "./use-initiative-options";
+import { InitiativePill } from "./initiative-pill";
 export function ProjectInitiatives({
   workspaceId,
   projectId,
+  initiatives,
 }: {
   workspaceId: string;
   projectId: string;
+  initiatives: NonNullable<ProjectSummary["initiatives"]>;
 }) {
   const { t } = useTranslation();
-  const enabled = usePlanningEnabled("roadmap");
-  const query = useQuery({
-    queryKey: ["parity", "roadmap", workspaceId],
-    queryFn: () => getRoadmap(workspaceId),
-    enabled,
+  const client = useQueryClient();
+  const { canUpdateProjects } = useWorkspacePermission();
+  const options = useInitiativeOptions(workspaceId);
+  const mutation = useMutation({
+    mutationKey: ["parity"],
+    mutationFn: ({ id, linked }: { id: string; linked: boolean }) =>
+      linked
+        ? unlinkInitiativeProject(id, projectId)
+        : linkInitiativeProject(id, projectId),
+    onSettled: () => refreshPlanning(client),
   });
-  if (!enabled || query.isError || !query.data) return null;
-  const ids =
-    query.data.projects.find((project) => project.id === projectId)
-      ?.initiativeIds ?? [];
-  const initiatives = query.data.initiatives.filter((initiative) =>
-    ids.includes(initiative.id),
-  );
-  if (!initiatives.length) return null;
+  if (!options.enabled) return null;
   return (
     <section className="space-y-3">
       <h2 className="text-xs font-medium text-muted-foreground">
@@ -34,16 +44,64 @@ export function ProjectInitiatives({
       </h2>
       <div className="flex flex-wrap gap-2">
         {initiatives.map((initiative) => (
-          <Link
+          <InitiativePill
             key={initiative.id}
-            to="/dashboard/workspace/$workspaceId/initiatives/$initiativeId"
-            params={{ workspaceId, initiativeId: initiative.id }}
-            className="inline-flex max-w-full items-center gap-2 rounded-md border border-border/60 px-2.5 py-1.5 text-xs outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Target aria-hidden="true" className="size-3.5 shrink-0" />
-            <span className="truncate">{initiative.name}</span>
-          </Link>
+            workspaceId={workspaceId}
+            initiative={initiative}
+          />
         ))}
+        {canUpdateProjects() && (
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline" size="sm">
+                {t("parity:planning.manageInitiatives")}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="max-h-72 overflow-auto p-2">
+              {options.isPending && (
+                <p role="status">{t("parity:planning.loading")}</p>
+              )}
+              {options.error && (
+                <p role="alert">
+                  {options.error.message}
+                  <Button onClick={() => options.refetch()}>
+                    {t("parity:planning.retry")}
+                  </Button>
+                </p>
+              )}
+              {options.items
+                .filter(
+                  (item) =>
+                    !item.archivedAt ||
+                    initiatives.some((linked) => linked.id === item.id),
+                )
+                .map((item) => {
+                  const linked = initiatives.some(
+                    (value) => value.id === item.id,
+                  );
+                  return (
+                    <label
+                      key={item.id}
+                      className="flex items-center gap-2 p-2 text-sm"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={linked}
+                        disabled={
+                          mutation.isPending || Boolean(item.archivedAt)
+                        }
+                        onChange={() =>
+                          mutation.mutate({ id: item.id, linked })
+                        }
+                      />
+                      {item.name}
+                    </label>
+                  );
+                })}
+            </PopoverContent>
+          </Popover>
+        )}
+        {mutation.error && <p role="alert">{mutation.error.message}</p>}
       </div>
     </section>
   );

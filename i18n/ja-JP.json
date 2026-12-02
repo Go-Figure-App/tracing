@@ -5478,7 +5478,10 @@
 			"layout": "レイアウト",
 			"noHealthUpdates": "更新なし",
 			"issues": "課題",
-			"clear": "日付をクリア"
+			"clear": "日付をクリア",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,20 @@
 			"deleteWarning": "このチームを削除しますか？すべてのプロジェクトと課題は保持され、チームなしになります。",
 			"notFound": "チームが見つかりません",
 			"empty": "チームはまだありません",
-			"counts": "メンバー {{members}} 人 · プロジェクト {{projects}} 件"
+			"counts": "メンバー {{members}} 人 · プロジェクト {{projects}} 件",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

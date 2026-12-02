@@ -5663,7 +5663,10 @@
 			"layout": "Disposition",
 			"noHealthUpdates": "Aucune mise à jour",
 			"issues": "Tickets",
-			"clear": "Effacer la date"
+			"clear": "Effacer la date",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6018,7 +6021,20 @@
 			"deleteWarning": "Supprimer cette équipe ? Tous les projets et tâches seront conservés et n’auront plus d’équipe.",
 			"notFound": "Équipe introuvable",
 			"empty": "Aucune équipe pour le moment",
-			"counts": "{{members}} membres · {{projects}} projets"
+			"counts": "{{members}} membres · {{projects}} projets",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

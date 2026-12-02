@@ -5756,7 +5756,10 @@
 			"layout": "Макет",
 			"noHealthUpdates": "Немає оновлень",
 			"issues": "Завдання",
-			"clear": "Очистити дату"
+			"clear": "Очистити дату",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6113,7 +6116,20 @@
 			"deleteWarning": "Видалити цю команду? Усі проєкти й завдання збережуться та залишаться без команди.",
 			"notFound": "Команду не знайдено",
 			"empty": "Команд поки немає",
-			"counts": "{{members}} учасників · {{projects}} проєктів"
+			"counts": "{{members}} учасників · {{projects}} проєктів",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

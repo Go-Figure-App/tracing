@@ -24,3 +24,18 @@ describe("stored column icons", () => {
     expect(getColumnIcon("done").type).toBe(CheckCircle2);
   });
 });
+
+it("colors workflow states and final custom columns", () => {
+  expect(renderToStaticMarkup(getColumnIcon("in-progress"))).toContain(
+    "text-amber-600",
+  );
+  expect(renderToStaticMarkup(getColumnIcon("done", true))).toContain(
+    "text-green-600",
+  );
+  expect(renderToStaticMarkup(getColumnIcon("custom", true))).toContain(
+    "text-green-600",
+  );
+  expect(renderToStaticMarkup(getColumnIcon("canceled"))).toContain(
+    "text-red-600",
+  );
+});

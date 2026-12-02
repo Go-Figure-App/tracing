@@ -5570,7 +5570,10 @@
 			"layout": "Düzen",
 			"noHealthUpdates": "Güncelleme yok",
 			"issues": "Sorunlar",
-			"clear": "Tarihi temizle"
+			"clear": "Tarihi temizle",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5923,7 +5926,20 @@
 			"deleteWarning": "Bu takım silinsin mi? Tüm projeler ve işler korunur ve takımsız kalır.",
 			"notFound": "Takım bulunamadı",
 			"empty": "Henüz takım yok",
-			"counts": "{{members}} üye · {{projects}} proje"
+			"counts": "{{members}} üye · {{projects}} proje",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

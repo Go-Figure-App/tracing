@@ -1,3 +1,4 @@
+import { statusColor } from "./status-color";
 import { CheckCircle2, Circle } from "lucide-react";
 import columnIcons, {
   DEFAULT_COLUMN_ICON_NAMES,
@@ -20,13 +21,14 @@ export const getColumnIcon = (
     Object.hasOwn(columnIcons, resolvedIconName) &&
     columnIcons[resolvedIconName as keyof typeof columnIcons];
 
+  const className = `w-4 h-4 ${statusColor(columnId, isFinal)}`;
   if (Icon) {
-    return <Icon className="w-4 h-4 text-muted-foreground" />;
+    return <Icon className={className} />;
   }
 
   return isFinal ? (
-    <CheckCircle2 className="w-4 h-4 text-muted-foreground" />
+    <CheckCircle2 className={className} />
   ) : (
-    <Circle className="w-4 h-4 text-muted-foreground" />
+    <Circle className={className} />
   );
 };

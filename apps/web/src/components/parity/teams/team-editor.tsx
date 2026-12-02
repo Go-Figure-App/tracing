@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import getWorkspaceUsers from "@/fetchers/workspace-user/get-workspace-users";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ export function TeamEditor({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const keyHint = useId();
   const client = useQueryClient();
   const users = useQuery({
     queryKey: ["parity", "team-workspace-members", workspaceId],
@@ -62,6 +64,19 @@ export function TeamEditor({
             <input
               className="h-9 rounded-md border bg-background px-3"
               name={field}
+              aria-label={t(`parity:teams.${field}`)}
+              aria-describedby={field === "key" ? keyHint : undefined}
+              title={field === "key" ? t("parity:teams.keyHint") : undefined}
+              placeholder={field === "key" ? "PROD" : undefined}
+              autoCapitalize={field === "key" ? "characters" : undefined}
+              onChange={
+                field === "key"
+                  ? (event) => {
+                      event.currentTarget.value =
+                        event.currentTarget.value.toUpperCase();
+                    }
+                  : undefined
+              }
               defaultValue={team?.[field] ?? ""}
               required={field === "name" || field === "key"}
               maxLength={
@@ -83,6 +98,11 @@ export function TeamEditor({
                     : undefined
               }
             />
+            {field === "key" && (
+              <span id={keyHint} className="text-xs text-muted-foreground">
+                {t("parity:teams.keyHint")}
+              </span>
+            )}
           </label>
         ),
       )}

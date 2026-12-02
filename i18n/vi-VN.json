@@ -5478,7 +5478,10 @@
 			"layout": "Bố cục",
 			"noHealthUpdates": "Chưa có cập nhật",
 			"issues": "Vấn đề",
-			"clear": "Xóa ngày"
+			"clear": "Xóa ngày",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5831,7 +5834,20 @@
 			"deleteWarning": "Xóa nhóm này? Mọi dự án và công việc sẽ được giữ lại và chuyển thành không có nhóm.",
 			"notFound": "Không tìm thấy nhóm",
 			"empty": "Chưa có nhóm",
-			"counts": "{{members}} thành viên · {{projects}} dự án"
+			"counts": "{{members}} thành viên · {{projects}} dự án",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

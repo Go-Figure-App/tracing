@@ -25,6 +25,7 @@ export const pageQuery = z.object({
   pageSize: pagingNumber(1, 100, 50),
 });
 export const planBody = z.object({
+  description: description.optional(),
   teamId: id
     .nullable()
     .optional()
@@ -98,6 +99,16 @@ export const milestoneSchema = z.object({
 });
 export const projectSummarySchema = z.object({
   teamId: id.nullable().optional(),
+  initiatives: z
+    .array(
+      z.object({
+        id,
+        name: z.string(),
+        color: z.string().nullable(),
+        archivedAt: nullableResponseTimestamp,
+      }),
+    )
+    .optional(),
   id,
   workspaceId: id,
   name: z.string(),

@@ -6,6 +6,8 @@ export type ProjectSummary = Awaited<
 export type ProjectOrder = "name" | "priority" | "targetDate" | "progress";
 export type ProjectGrouping = "none" | "status" | "lead";
 export type ProjectColumn =
+  | "team"
+  | "initiatives"
   | "health"
   | "priority"
   | "lead"
@@ -14,6 +16,8 @@ export type ProjectColumn =
   | "progress"
   | "status";
 export const projectColumns: ProjectColumn[] = [
+  "team",
+  "initiatives",
   "health",
   "priority",
   "lead",
@@ -33,7 +37,7 @@ const priorityOrder = {
 export function selectProjects(
   projects: ProjectSummary[],
   search: string,
-  status: string,
+  status: string | string[],
   order: ProjectOrder,
   locale?: string,
 ) {
@@ -41,7 +45,10 @@ export function selectProjects(
   return projects
     .filter(
       (project) =>
-        (!status || project.status === status) &&
+        (!(Array.isArray(status) ? status.length : status) ||
+          (Array.isArray(status)
+            ? status.includes(project.status)
+            : project.status === status)) &&
         (!term ||
           `${project.name} ${project.slug} ${project.leadName ?? ""}`
             .toLocaleLowerCase(locale)

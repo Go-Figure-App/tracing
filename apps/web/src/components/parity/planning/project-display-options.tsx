@@ -1,3 +1,4 @@
+import { usePlanningEnabled } from "./queries";
 import { Settings2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,8 @@ export function ProjectDisplayOptions({
   setColumns: (value: ProjectColumn[]) => void;
 }) {
   const { t } = useTranslation();
+  const teams = usePlanningEnabled("teams");
+  const initiatives = usePlanningEnabled("initiatives");
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -96,24 +99,30 @@ export function ProjectDisplayOptions({
           <legend className="text-xs text-muted-foreground">
             {t("parity:views.properties")}
           </legend>
-          {projectColumns.map((column) => (
-            <Button
-              key={column}
-              size="sm"
-              variant={columns.includes(column) ? "secondary" : "outline"}
-              className="h-7 rounded-full px-2.5 text-xs"
-              aria-pressed={columns.includes(column)}
-              onClick={() =>
-                setColumns(
-                  columns.includes(column)
-                    ? columns.filter((item) => item !== column)
-                    : [...columns, column],
-                )
-              }
-            >
-              {t(`parity:planning.${column}`)}
-            </Button>
-          ))}
+          {projectColumns
+            .filter(
+              (column) =>
+                (column !== "team" || teams) &&
+                (column !== "initiatives" || initiatives),
+            )
+            .map((column) => (
+              <Button
+                key={column}
+                size="sm"
+                variant={columns.includes(column) ? "secondary" : "outline"}
+                className="h-7 rounded-full px-2.5 text-xs"
+                aria-pressed={columns.includes(column)}
+                onClick={() =>
+                  setColumns(
+                    columns.includes(column)
+                      ? columns.filter((item) => item !== column)
+                      : [...columns, column],
+                  )
+                }
+              >
+                {t(`parity:planning.${column}`)}
+              </Button>
+            ))}
         </fieldset>
       </PopoverContent>
     </Popover>

@@ -5570,7 +5570,10 @@
 			"layout": "लेआउट",
 			"noHealthUpdates": "कोई अपडेट नहीं",
 			"issues": "मुद्दे",
-			"clear": "तारीख साफ़ करें"
+			"clear": "तारीख साफ़ करें",
+			"editDescription": "Edit description",
+			"manageInitiatives": "Manage initiatives",
+			"team": "Team"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5923,7 +5926,20 @@
 			"deleteWarning": "यह टीम हटाएँ? सभी परियोजनाएँ और कार्य बने रहेंगे और किसी टीम से जुड़े नहीं होंगे।",
 			"notFound": "टीम नहीं मिली",
 			"empty": "अभी कोई टीम नहीं",
-			"counts": "{{members}} सदस्य · {{projects}} परियोजनाएँ"
+			"counts": "{{members}} सदस्य · {{projects}} परियोजनाएँ",
+			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+		},
+		"collections": {
+			"addInitiative": "Add initiative",
+			"bulkEdit": "Bulk edit",
+			"issue": "Issue",
+			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
+			"removeInitiative": "Remove initiative",
+			"resizeColumn": "Resize {{name}} column",
+			"selectAll": "Select all visible rows",
+			"selected": "{{count}} selected",
+			"selectRow": "Select {{name}}",
+			"chooseStatus": "Choose a status shared by selected projects"
 		}
 	}
 }

@@ -1186,3 +1186,98 @@ A final review additionally covered flag toggling: move cleanup always clears a
 stored assignment, including while Teams is disabled, so an A→B→A round trip
 cannot resurrect it after re-enabling the feature. Both flag states pass the real
 controller regression; all fourteen core Teams integration tests pass.
+
+## Workspace feedback — December 1, 2026
+
+Implemented the reported team/project issues and planning collection requests.
+These changes are local source changes; no release or production changes are included.
+
+| Request | Implementation and trace |
+| --- | --- |
+| Explain the team key format | `teams/team-editor.tsx` shows an accessible hint: 2–5 uppercase letters, with examples and workspace uniqueness. Lowercase typing becomes uppercase. Existing API validation remains authoritative. |
+| Adjust column sizes | Shared `collections/column-resize.tsx` supports pointer dragging and arrow keys, with bounded widths. Project and workspace issue tables use explicit column widths and horizontal scrolling. Widths last while the table is mounted. |
+| Add relevant initiatives from a project | `planning/project-initiatives.tsx` provides a multi-membership picker in the overview and properties sidebar, with existing authorized link/unlink APIs, loading/error states and refresh. Archived memberships require restoration before editing. |
+| Edit a saved project description | `planning/project-description.tsx` supports save, clear, cancel and retry without discarding a failed draft. `planning/project-write.ts` updates only the description under the existing project lock and permissions, preserving other fields and publishing native/project planning events. |
+| Bulk edit work tables | Project tables support status, priority, team, and adding/removing initiative membership. Workspace/saved-view/initiative issue lists and cycle lists support status, priority, assignee and due date. Existing project issue/backlog bulk controls remain available. Select-all applies to visible/loaded rows; filtered-out rows lose selection. Failed project updates stay selected for retry. Status destinations must exist in every selected issue's project. Selection is locked while a bulk mutation is pending. |
+| Initiative view of issues across projects | `planning/initiative-detail.tsx` adds an Issues tab, using the authorized workspace issue API with a fixed initiative filter and default project grouping. Scope persists through user filter edits and saved copies. The tab requires the Views feature. |
+| Multi-select status filters | Project list/board filters now accept multiple statuses with OR semantics and combine with search and initiative filters. Existing issue status/category checkbox filters already support multiple values. |
+| Separate, color-coded team column | Project tables move the team picker from beneath the name into its own optional column. Team selections use configured colors, with a stable fallback when no color is configured. |
+| Colored initiative column | Project summaries return optional authorized initiative metadata when Initiatives is enabled. Project tables/boards render named, linked color pills with stable fallback colors. |
+| Multi-select initiative filters | Projects have a dedicated checkbox filter matching any selected initiative across all loaded pages. Issue filters retain their existing multi-select initiative field; initiative-scoped views add that fixed scope independently. |
+| Colored status icons | Shared `lib/status-color.ts` colors planning and native column icons consistently: active amber, completed green, canceled red, paused orange and review violet; initial/unknown states remain neutral. Custom final columns receive completion color. |
+
+Owned API edits are in `apps/api/src/parity/planning/{schema,project-read,project-write}.ts`.
+The response addition is optional and feature gated; no database migration is required.
+The native shared edit is `apps/web/src/lib/column.tsx`; it preserves stored icon
+selection and only supplies semantic colors. `planning/queries.ts` also invalidates
+native issue/project and assigned-work caches after planning edits. All new UI copy
+is in the locale catalogs; new translations use the repository's English fallback.
+The generated OpenAPI document includes description-only writes and initiative metadata.
+
+Verification includes adjacent component tests for description recovery, key guidance,
+selection, resizing, project/issue table rendering, partial bulk failures, multi-status
+filtering and initiative scope. Disposable PostgreSQL integration tests cover description
+save/clear with unrelated properties preserved and initiative feature gating, alongside
+the existing planning permission, visibility and linking tests. See the completion report
+for the final check results. No real-browser visual review or deployed-instance QA is
+claimed by this change.
+
+Final verification: all 2,079 web tests passed (415 files); all 20 planning API
+integration tests passed against the isolated `tracing_feedback_test` database.
+API and web TypeScript checks, lint/format for changed source, locale synchronization,
+generated OpenAPI comparison and `git diff --check` passed. The production web
+build passed with the existing large-chunk advisory. The broader i18n usage report
+still flags existing fixture keys and `common:modals.createTask.clearDueDate`, outside
+this change. The temporary PostgreSQL server was stopped after verification.
+
+### Visual browser QA follow-up — December 1, 2026
+
+Ran the Codex browser against the current local source, a fresh disposable
+`tracing_browser_qa_test` PostgreSQL database, and synthetic accounts. The API
+runner excluded repository credentials and environment files. No production data,
+accounts, flags or deployment were used. Checked desktop (1440 × 1000) and narrow
+(430 × 932) layouts in light and dark themes.
+
+| Flow | Observed browser result |
+| --- | --- |
+| Team keys | Lowercase `prod`/`mkt` became uppercase and saved. `A1` showed the format hint through native validation. Duplicate `PROD` showed an actionable error without losing the form. Narrow form and hint remained readable. |
+| Column sizing | Pointer drag changed the project name width from 300 to 380; arrow-key resizing also worked. Project and issue tables scroll horizontally on narrow screens. |
+| Project initiatives | Assigned two initiatives from the overview; both appeared in the overview, sidebar and table/board as differently colored pills. Unlink/relink worked. |
+| Saved descriptions | Saved, canceled a draft, edited again and reloaded; persisted text was correct. Narrow description editor and save/cancel controls fit the viewport. |
+| Project bulk edits | Selected two visible projects and added a shared initiative. Changed one project's status. Selection cleared after success and assignments appeared in the table. |
+| Cross-project initiative issues | Initiative Issues tab showed all six issues grouped into the correct two projects. |
+| Multi-status project filters | Backlog plus In progress retained both projects in list and board layouts. |
+| Team column/colors | Product and Marketing appeared in separate blue/pink selectors. Clearing and reassigning a team worked. |
+| Initiative filters | Revenue Growth alone showed one issue/project; adding Launch Readiness showed the union across both projects. Saved-view filters persisted. |
+| Issue and saved-view bulk edits | Cross-project priority, workflow status and assignee changes succeeded. Due dates saved on all six issues, persisted through reload, and cleared successfully after the date-input correction below. |
+| Cycle list bulk edits | Assigned a task to the current cycle, changed priority and completed it through the new toolbar. Reload preserved the edits and cycle completion became 100%. |
+| Status colors | Active issue/project icons were amber, the completed cycle issue was green, and native board status icons retained their semantic colors. No browser console errors were observed in the inspected flows. |
+
+Browser QA found and fixed three issues:
+
+1. Narrow initiative headers let action buttons squeeze the title into a thin
+   column. The title now occupies its own row below the small-screen breakpoint.
+2. The project bulk toolbar scrolled away with wide table columns. It now sits
+   outside the table's horizontal scroll container and remains visible while scrolling.
+3. A native date input could expose its selected date before React received its
+   change event, causing a bulk save to clear the date. The editor now handles input
+   events and reads the current native date value at submission. A regression test
+   covers saving and clearing without relying on a prior change event.
+
+The temporary viewport override was reset after QA. Local preview services and
+the temporary PostgreSQL server are stopped after validation. This follow-up
+supersedes the initial note that real-browser QA had not yet been performed.
+
+Post-QA validation passed: 117 planning UI tests across 40 files, the web
+TypeScript check, changed-file lint/format and `git diff --check`. Browser-reported
+results above were rechecked after their corresponding fixes. Both local preview
+processes and the isolated PostgreSQL server were stopped successfully.
+
+Pre-PR validation on the complete final source passed: root lint/format, all 21
+locale catalogs, all 22 workspace typecheck/build graph tasks, and all workspace
+unit suites (26/26 tasks, including 2,080 web tests in 416 files, 1,687 API tests,
+159 mobile tests and 107 MCP tests). The repository OpenAPI verification reported
+that the committed contract is current. The final production web build and
+`git diff --check` passed; the build retains its existing large-chunk advisory.
+The initial sandboxed workspace test attempt could not open disposable SMTP
+listeners; the complete serial rerun with local socket permission passed.

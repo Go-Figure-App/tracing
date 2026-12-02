@@ -1,8 +1,10 @@
+import { MultiFilter } from "./multi-filter";
+import { useInitiativeOptions } from "./use-initiative-options";
 import { TeamFilter } from "../teams/team-filter";
 import { uniquePageItems } from "./unique-page-items";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Filter, Import, Plus, Search } from "lucide-react";
+import { Import, Plus, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TrialExpiredCallout } from "@/components/billing/trial-expired-callout";
@@ -14,11 +16,7 @@ import { getProjectPlans } from "@/fetchers/parity/projects";
 import { useCanImport } from "@/hooks/use-can-import";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { projectStatuses, usePlanningLabels } from "./labels";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+
 import { ProjectsBoard } from "./projects-board";
 import { ProjectsTable } from "./projects-table";
 import { ProjectDisplayOptions } from "./project-display-options";
@@ -44,7 +42,9 @@ export function PlanningProjectsPage({ workspaceId }: { workspaceId: string }) {
   const [layout, setLayout] = useState<"list" | "board">("list");
   const [search, setSearch] = useState("");
   const [team, setTeam] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<string[]>([]);
+  const [initiativeIds, setInitiativeIds] = useState<string[]>([]);
+  const initiativeOptions = useInitiativeOptions(workspaceId);
   const query = useInfiniteQuery({
     queryKey: ["parity", "project-plans", workspaceId, team],
     initialPageParam: 1,
@@ -59,7 +59,13 @@ export function PlanningProjectsPage({ workspaceId }: { workspaceId: string }) {
   }, [hasNextPage, isFetching, isError, fetchNextPage]);
   const projects = query.isError ? [] : uniquePageItems(query.data?.pages);
   const visibleProjects = selectProjects(
-    projects,
+    projects.filter(
+      (project) =>
+        !initiativeIds.length ||
+        project.initiatives?.some((initiative) =>
+          initiativeIds.includes(initiative.id),
+        ),
+    ),
     search,
     status,
     orderBy,
@@ -118,41 +124,31 @@ export function PlanningProjectsPage({ workspaceId }: { workspaceId: string }) {
             value={team}
             onChange={setTeam}
           />
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label={t("common:actions.filter")}
-                aria-pressed={Boolean(status)}
-              >
-                <Filter className="size-3.5" />
-                <span className="hidden sm:inline">
-                  {status
-                    ? labels.status[status as keyof typeof labels.status]
-                    : t("common:actions.filter")}
-                </span>
+          <MultiFilter
+            label={t("parity:planning.status")}
+            choices={projectStatuses.map((id) => ({
+              id,
+              name: labels.status[id],
+            }))}
+            value={status}
+            onChange={setStatus}
+          />
+          {initiativeOptions.enabled && (
+            <MultiFilter
+              label={t("parity:planning.initiatives")}
+              choices={initiativeOptions.items}
+              value={initiativeIds}
+              onChange={setInitiativeIds}
+            />
+          )}
+          {initiativeOptions.error && (
+            <p role="alert">
+              {initiativeOptions.error.message}
+              <Button onClick={() => initiativeOptions.refetch()}>
+                {t("parity:planning.retry")}
               </Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-56 space-y-2 p-3">
-              <label className="grid gap-2 text-xs">
-                {t("parity:planning.status")}
-                <select
-                  aria-label={t("parity:planning.status")}
-                  value={status}
-                  onChange={(event) => setStatus(event.target.value)}
-                  className="h-8 max-w-40 rounded-md border border-border/60 bg-background px-2 text-xs"
-                >
-                  <option value="">{t("parity:planning.allStatuses")}</option>
-                  {projectStatuses.map((value) => (
-                    <option key={value} value={value}>
-                      {labels.status[value]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </PopoverContent>
-          </Popover>
+            </p>
+          )}
           <ProjectDisplayOptions
             layout={layout}
             setLayout={setLayout}

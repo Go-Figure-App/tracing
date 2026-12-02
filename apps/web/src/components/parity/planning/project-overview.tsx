@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import ProjectLayout from "@/components/common/project-layout";
 import PageTitle from "@/components/page-title";
-import { MarkdownRenderer } from "@/components/public-project/markdown-renderer";
+import { ProjectDescription } from "./project-description";
 import { Button } from "@/components/ui/button";
 import icons from "@/constants/project-icons";
 import { getProjectPlan } from "@/fetchers/parity/projects";
@@ -86,6 +86,7 @@ export function ProjectOverview({
                   <ProjectInitiatives
                     workspaceId={workspaceId}
                     projectId={projectId}
+                    initiatives={project.initiatives ?? []}
                   />
                 </header>
                 <Link
@@ -98,18 +99,11 @@ export function ProjectOverview({
                     health={project.latestUpdate ? project.health : null}
                   />
                 </Link>
-                <section className="space-y-4">
-                  <h2 className="text-sm font-medium">
-                    {t("parity:planning.description")}
-                  </h2>
-                  {project.description ? (
-                    <MarkdownRenderer content={project.description} />
-                  ) : (
-                    <p className="text-sm text-muted-foreground">
-                      {t("parity:planning.noDescription")}
-                    </p>
-                  )}
-                </section>
+                <ProjectDescription
+                  key={projectId}
+                  project={project}
+                  canEdit={canUpdateProjects()}
+                />
                 <Milestones
                   projectId={projectId}
                   milestones={project.milestones}

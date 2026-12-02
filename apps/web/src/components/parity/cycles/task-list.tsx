@@ -1,3 +1,7 @@
+import { useIsMutating } from "@tanstack/react-query";
+import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
+import { useRowSelection } from "../collections/use-row-selection";
+import { TaskBulkEditor } from "../collections/task-bulk-editor";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -40,6 +44,10 @@ export function CycleTaskList({
     getNextPageParam: (page) => (page.hasMore ? page.page + 1 : undefined),
   });
   const items = query.isError ? [] : uniquePageItems(query.data?.pages);
+  const { canUpdateTasks, canAssignTasks } = useWorkspacePermission();
+  const editable = canUpdateTasks() || canAssignTasks();
+  const busy = useIsMutating({ mutationKey: ["parity", "task-bulk"] }) > 0;
+  const selection = useRowSelection(items.map((item) => item.id));
   const groups = groupCycleTasks(items, groupBy, t("parity:cycles.unassigned"));
   return (
     <section className="space-y-4">
@@ -75,6 +83,31 @@ export function CycleTaskList({
             : t("parity:cycles.noTasks")}
         </p>
       )}
+      {editable && items.length > 0 && (
+        <label className="flex items-center gap-2 text-xs">
+          <input
+            type="checkbox"
+            disabled={busy}
+            checked={selection.all}
+            onChange={selection.toggleAll}
+          />
+          {t("parity:collections.selectAll")}
+        </label>
+      )}
+      {editable && selection.selected.length > 0 && (
+        <TaskBulkEditor
+          workspaceId={workspaceId}
+          ids={selection.selected}
+          projectIds={[
+            ...new Set(
+              items
+                .filter((task) => selection.selected.includes(task.id))
+                .map((task) => task.projectId),
+            ),
+          ]}
+          clear={() => selection.setSelected([])}
+        />
+      )}
       {groups.map((group) => (
         <div key={group.id} className="overflow-hidden">
           <h3 className="flex gap-2 rounded-md bg-muted/50 px-3 py-2 text-xs font-medium">
@@ -87,38 +120,54 @@ export function CycleTaskList({
             )}
           </h3>
           {group.tasks.map((task) => (
-            <Link
-              key={task.id}
-              to="/dashboard/workspace/$workspaceId/project/$projectId/task/$taskId"
-              params={{
-                workspaceId,
-                projectId: task.projectId,
-                taskId: task.id,
-              }}
-              className="flex min-h-10 items-center gap-2.5 border-b border-border/30 px-3 py-2 text-[13px] outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-            >
-              <span title={getPriorityLabel(task.priority)}>
-                <span aria-hidden="true">{getPriorityIcon(task.priority)}</span>
-                <span className="sr-only">
-                  {getPriorityLabel(task.priority)}
-                </span>
-              </span>
-              <span className="w-20 shrink-0 truncate text-xs text-muted-foreground">{`${task.projectSlug.toUpperCase()}-${task.number ?? ""}`}</span>
-              <PlanningStatusIcon status={task.category} />
-              <span className="min-w-0 flex-1 truncate">{task.title}</span>
-              <span className="hidden max-w-32 truncate text-xs text-muted-foreground sm:block">
-                {task.assigneeName ?? t("parity:cycles.unassigned")}
-              </span>
-              {settings.estimateScale !== "none" && task.estimate !== null && (
-                <span className="min-w-5 text-right text-xs tabular-nums text-muted-foreground">
-                  {estimateLabel(
-                    task.estimate,
-                    settings.estimateScale,
-                    i18n.language,
-                  )}
-                </span>
+            <div key={task.id} className="flex items-center">
+              {editable && (
+                <input
+                  type="checkbox"
+                  disabled={busy}
+                  className="ml-3"
+                  aria-label={t("parity:collections.selectRow", {
+                    name: task.title,
+                  })}
+                  checked={selection.selected.includes(task.id)}
+                  onChange={() => selection.toggle(task.id)}
+                />
               )}
-            </Link>
+              <Link
+                to="/dashboard/workspace/$workspaceId/project/$projectId/task/$taskId"
+                params={{
+                  workspaceId,
+                  projectId: task.projectId,
+                  taskId: task.id,
+                }}
+                className="flex flex-1 min-w-0 min-h-10 items-center gap-2.5 border-b border-border/30 px-3 py-2 text-[13px] outline-none hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              >
+                <span title={getPriorityLabel(task.priority)}>
+                  <span aria-hidden="true">
+                    {getPriorityIcon(task.priority)}
+                  </span>
+                  <span className="sr-only">
+                    {getPriorityLabel(task.priority)}
+                  </span>
+                </span>
+                <span className="w-20 shrink-0 truncate text-xs text-muted-foreground">{`${task.projectSlug.toUpperCase()}-${task.number ?? ""}`}</span>
+                <PlanningStatusIcon status={task.category} />
+                <span className="min-w-0 flex-1 truncate">{task.title}</span>
+                <span className="hidden max-w-32 truncate text-xs text-muted-foreground sm:block">
+                  {task.assigneeName ?? t("parity:cycles.unassigned")}
+                </span>
+                {settings.estimateScale !== "none" &&
+                  task.estimate !== null && (
+                    <span className="min-w-5 text-right text-xs tabular-nums text-muted-foreground">
+                      {estimateLabel(
+                        task.estimate,
+                        settings.estimateScale,
+                        i18n.language,
+                      )}
+                    </span>
+                  )}
+              </Link>
+            </div>
           ))}
         </div>
       ))}
