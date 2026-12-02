@@ -5809,9 +5809,9 @@
 			"noHealthUpdates": "Нет обновлений",
 			"issues": "Задачи",
 			"clear": "Очистить дату",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Изменить описание",
+			"manageInitiatives": "Управление инициативами",
+			"team": "Команда"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6169,19 +6169,20 @@
 			"notFound": "Команда не найдена",
 			"empty": "Команд пока нет",
 			"counts": "{{members}} участников · {{projects}} проектов",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Используйте 2–5 заглавных латинских букв, например PROD или MKT. Ключи должны быть уникальными в этом рабочем пространстве."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Добавить инициативу",
+			"bulkEdit": "Массовое редактирование",
+			"issue": "Задача",
+			"partialFailure": "Не удалось обновить {{count}} элементов. Проверьте оставшиеся выбранные элементы и повторите попытку.",
+			"removeInitiative": "Убрать инициативу",
+			"resizeColumn": "Изменить ширину столбца {{name}}",
+			"selectAll": "Выбрать все видимые строки",
+			"selected": "Выбрано: {{count}}",
+			"selectRow": "Выбрать {{name}}",
+			"chooseStatus": "Выберите общий статус для выбранных проектов",
+			"taskPartialFailure": "Не обновлено {{count}} элементов. Перед повторной попыткой проверьте выбранные элементы: некоторые из них уже могли обновиться."
 		}
 	}
 }

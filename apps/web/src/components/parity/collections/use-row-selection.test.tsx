@@ -12,3 +12,18 @@ it("selects only visible rows, drops hidden selections and deduplicates grouped 
   act(() => result.current.toggle("b"));
   expect(result.current.selected).toEqual([]);
 });
+
+it("rejects stale failed IDs after the visible scope changes during a save", () => {
+  const { result, rerender } = renderHook(({ ids }) => useRowSelection(ids), {
+    initialProps: { ids: ["a", "b"] },
+  });
+  act(() => result.current.toggleAll());
+  const finishSave = result.current.setSelected;
+  rerender({ ids: ["b"] });
+  act(() => finishSave(["a"]));
+  expect(result.current.selected).toEqual([]);
+  rerender({ ids: ["a", "b"] });
+  expect(result.current.selected).toEqual([]);
+  act(() => finishSave(["a"]));
+  expect(result.current.selected).toEqual(["a"]);
+});

@@ -5571,9 +5571,9 @@
 			"noHealthUpdates": "कोई अपडेट नहीं",
 			"issues": "मुद्दे",
 			"clear": "तारीख साफ़ करें",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "विवरण संपादित करें",
+			"manageInitiatives": "पहल प्रबंधित करें",
+			"team": "टीम"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5927,19 +5927,20 @@
 			"notFound": "टीम नहीं मिली",
 			"empty": "अभी कोई टीम नहीं",
 			"counts": "{{members}} सदस्य · {{projects}} परियोजनाएँ",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "A से Z तक के 2–5 बड़े अक्षर इस्तेमाल करें, जैसे PROD या MKT। इस कार्यक्षेत्र में हर कुंजी अलग होनी चाहिए।"
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "पहल जोड़ें",
+			"bulkEdit": "एक साथ संपादन",
+			"issue": "कार्य",
+			"partialFailure": "{{count}} आइटम अपडेट नहीं हो सके। बचे हुए चयन की जाँच करें और फिर कोशिश करें।",
+			"removeInitiative": "पहल हटाएँ",
+			"resizeColumn": "{{name}} कॉलम की चौड़ाई बदलें",
+			"selectAll": "सभी दिखाई देने वाली पंक्तियाँ चुनें",
+			"selected": "{{count}} चुने गए",
+			"selectRow": "{{name}} चुनें",
+			"chooseStatus": "चुने गए प्रोजेक्टों के लिए साझा स्थिति चुनें",
+			"taskPartialFailure": "{{count}} आइटम अपडेट नहीं हुए। फिर कोशिश करने से पहले चुने गए आइटम जाँचें; कुछ पहले ही अपडेट हो चुके हो सकते हैं।"
 		}
 	}
 }

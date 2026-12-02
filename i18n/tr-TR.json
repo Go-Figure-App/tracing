@@ -5571,9 +5571,9 @@
 			"noHealthUpdates": "Güncelleme yok",
 			"issues": "Sorunlar",
 			"clear": "Tarihi temizle",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Açıklamayı düzenle",
+			"manageInitiatives": "Girişimleri yönet",
+			"team": "Takım"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5927,19 +5927,20 @@
 			"notFound": "Takım bulunamadı",
 			"empty": "Henüz takım yok",
 			"counts": "{{members}} üye · {{projects}} proje",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "PROD veya MKT gibi A–Z arası 2–5 büyük harf kullanın. Anahtarlar bu çalışma alanında benzersiz olmalıdır."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Girişim ekle",
+			"bulkEdit": "Toplu düzenleme",
+			"issue": "Görev",
+			"partialFailure": "{{count}} öğe güncellenemedi. Kalan seçimi kontrol edip yeniden deneyin.",
+			"removeInitiative": "Girişimi kaldır",
+			"resizeColumn": "{{name}} sütununun genişliğini değiştir",
+			"selectAll": "Görünen tüm satırları seç",
+			"selected": "{{count}} seçildi",
+			"selectRow": "{{name}} seç",
+			"chooseStatus": "Seçili projelerin ortak bir durumunu seçin",
+			"taskPartialFailure": "{{count}} öğe güncellenmedi. Yeniden denemeden önce seçili öğeleri kontrol edin; bazıları zaten güncellenmiş olabilir."
 		}
 	}
 }

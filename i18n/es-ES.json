@@ -5664,9 +5664,9 @@
 			"noHealthUpdates": "Sin actualizaciones",
 			"issues": "Incidencias",
 			"clear": "Eliminar fecha",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Editar descripción",
+			"manageInitiatives": "Gestionar iniciativas",
+			"team": "Equipo"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6022,19 +6022,20 @@
 			"notFound": "Equipo no encontrado",
 			"empty": "Todavía no hay equipos",
 			"counts": "{{members}} miembros · {{projects}} proyectos",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Usa entre 2 y 5 letras mayúsculas de la A a la Z, por ejemplo PROD o MKT. Las claves deben ser únicas en este espacio de trabajo."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Añadir iniciativa",
+			"bulkEdit": "Edición masiva",
+			"issue": "Tarea",
+			"partialFailure": "No se pudieron actualizar {{count}} elementos. Revisa la selección restante e inténtalo de nuevo.",
+			"removeInitiative": "Quitar iniciativa",
+			"resizeColumn": "Cambiar el ancho de la columna {{name}}",
+			"selectAll": "Seleccionar todas las filas visibles",
+			"selected": "{{count}} seleccionados",
+			"selectRow": "Seleccionar {{name}}",
+			"chooseStatus": "Elige un estado común a los proyectos seleccionados",
+			"taskPartialFailure": "No se actualizaron {{count}} elementos. Revisa los elementos seleccionados antes de reintentar; algunos podrían haberse actualizado ya."
 		}
 	}
 }

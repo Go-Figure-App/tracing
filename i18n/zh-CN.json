@@ -5479,9 +5479,9 @@
 			"noHealthUpdates": "暂无更新",
 			"issues": "事项",
 			"clear": "清除日期",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "编辑描述",
+			"manageInitiatives": "管理计划",
+			"team": "团队"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5835,19 +5835,20 @@
 			"notFound": "找不到团队",
 			"empty": "暂无团队",
 			"counts": "{{members}} 位成员 · {{projects}} 个项目",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "请使用 2–5 个 A–Z 大写字母，例如 PROD 或 MKT。标识必须在此工作区内唯一。"
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "添加计划",
+			"bulkEdit": "批量编辑",
+			"issue": "任务",
+			"partialFailure": "无法更新 {{count}} 项。请检查剩余选项后重试。",
+			"removeInitiative": "移除计划",
+			"resizeColumn": "调整 {{name}} 列的宽度",
+			"selectAll": "选择所有可见行",
+			"selected": "已选择 {{count}} 项",
+			"selectRow": "选择 {{name}}",
+			"chooseStatus": "选择所选项目共有的状态",
+			"taskPartialFailure": "{{count}} 项未更新。重试前请检查所选项，部分项目可能已更新。"
 		}
 	}
 }

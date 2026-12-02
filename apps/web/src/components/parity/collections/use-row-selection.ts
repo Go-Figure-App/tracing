@@ -4,7 +4,7 @@ export function useRowSelection(rowIds: string[]) {
   const [selected, setSelected] = useState<string[]>([]);
   const signature = JSON.stringify(ids);
   const [scope, setScope] = useState(signature);
-  if (scope !== signature) {
+  if (scope !== signature || selected.some((id) => !ids.includes(id))) {
     setScope(signature);
     setSelected(selected.filter((id) => ids.includes(id)));
   }

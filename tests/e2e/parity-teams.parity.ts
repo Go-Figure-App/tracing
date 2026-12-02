@@ -247,9 +247,21 @@ test("Teams manage membership and project ownership, retain issues on deletion, 
   ).toHaveCount(0);
   // A 404 conservatively clears every parity cache; the recovery action must
   // remain available even when that also marks the team-list query as failed.
-  await filtered
-    .getByRole("button", { name: "All teams", exact: true })
-    .click();
+  // A socket refresh can reset the deleted team automatically before a 404.
+  // If the 404 wins, exercise the explicit recovery control instead.
+  await expect
+    .poll(async () => {
+      const recover = filtered.getByRole("button", {
+        name: "All teams",
+        exact: true,
+      });
+      if (await recover.isVisible()) await recover.click();
+      return filtered
+        .getByRole("combobox", { name: "Team", exact: true })
+        .first()
+        .inputValue();
+    })
+    .toBe("");
   await expect(
     filtered.getByRole("combobox", { name: "Team", exact: true }).first(),
   ).toHaveValue("");

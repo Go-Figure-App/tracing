@@ -5571,9 +5571,9 @@
 			"noHealthUpdates": "Καμία ενημέρωση",
 			"issues": "Ζητήματα",
 			"clear": "Εκκαθάριση ημερομηνίας",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Επεξεργασία περιγραφής",
+			"manageInitiatives": "Διαχείριση πρωτοβουλιών",
+			"team": "Ομάδα"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5927,19 +5927,20 @@
 			"notFound": "Η ομάδα δεν βρέθηκε",
 			"empty": "Δεν υπάρχουν ομάδες ακόμα",
 			"counts": "{{members}} μέλη · {{projects}} έργα",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Χρησιμοποιήστε 2–5 κεφαλαία λατινικά γράμματα, π.χ. PROD ή MKT. Τα κλειδιά πρέπει να είναι μοναδικά σε αυτόν τον χώρο εργασίας."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Προσθήκη πρωτοβουλίας",
+			"bulkEdit": "Μαζική επεξεργασία",
+			"issue": "Εργασία",
+			"partialFailure": "Δεν ήταν δυνατή η ενημέρωση {{count}} στοιχείων. Ελέγξτε την υπόλοιπη επιλογή και δοκιμάστε ξανά.",
+			"removeInitiative": "Αφαίρεση πρωτοβουλίας",
+			"resizeColumn": "Αλλαγή πλάτους στήλης {{name}}",
+			"selectAll": "Επιλογή όλων των ορατών γραμμών",
+			"selected": "Επιλέχθηκαν {{count}}",
+			"selectRow": "Επιλογή {{name}}",
+			"chooseStatus": "Επιλέξτε κοινή κατάσταση για τα επιλεγμένα έργα",
+			"taskPartialFailure": "Δεν ενημερώθηκαν {{count}} στοιχεία. Ελέγξτε τα επιλεγμένα στοιχεία πριν δοκιμάσετε ξανά· ορισμένα μπορεί να έχουν ήδη ενημερωθεί."
 		}
 	}
 }

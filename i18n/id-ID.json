@@ -5479,9 +5479,9 @@
 			"noHealthUpdates": "Belum ada pembaruan",
 			"issues": "Isu",
 			"clear": "Hapus tanggal",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Edit deskripsi",
+			"manageInitiatives": "Kelola inisiatif",
+			"team": "Tim"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5835,19 +5835,20 @@
 			"notFound": "Tim tidak ditemukan",
 			"empty": "Belum ada tim",
 			"counts": "{{members}} anggota · {{projects}} proyek",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Gunakan 2–5 huruf kapital A–Z, misalnya PROD atau MKT. Kunci harus unik dalam ruang kerja ini."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Tambahkan inisiatif",
+			"bulkEdit": "Edit massal",
+			"issue": "Tugas",
+			"partialFailure": "{{count}} item tidak dapat diperbarui. Periksa pilihan yang tersisa dan coba lagi.",
+			"removeInitiative": "Hapus inisiatif",
+			"resizeColumn": "Ubah lebar kolom {{name}}",
+			"selectAll": "Pilih semua baris yang terlihat",
+			"selected": "{{count}} dipilih",
+			"selectRow": "Pilih {{name}}",
+			"chooseStatus": "Pilih status yang tersedia di semua proyek terpilih",
+			"taskPartialFailure": "{{count}} item tidak diperbarui. Periksa item terpilih sebelum mencoba lagi; sebagian mungkin sudah diperbarui."
 		}
 	}
 }

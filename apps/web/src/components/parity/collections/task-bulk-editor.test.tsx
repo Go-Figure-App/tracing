@@ -7,6 +7,7 @@ import {
   waitFor,
 } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vite-plus/test";
+import getProjectMembers from "@/fetchers/workspace-user/get-project-members";
 import bulkOperation from "@/fetchers/task/bulk-operation";
 import { TaskBulkEditor } from "./task-bulk-editor";
 
@@ -17,8 +18,8 @@ vi.mock("react-i18next", async (original) => ({
 vi.mock("@/fetchers/task/bulk-operation", () => ({
   default: vi.fn(async () => ({ success: true, updatedCount: 1 })),
 }));
-vi.mock("../views/queries", () => ({
-  useViewOptions: () => ({ data: { users: [] } }),
+vi.mock("@/fetchers/workspace-user/get-project-members", () => ({
+  default: vi.fn(async () => [{ id: "user", name: "Project member" }]),
 }));
 vi.mock("../planning/queries", () => ({ refreshPlanning: vi.fn() }));
 vi.mock("@/hooks/use-workspace-permission", () => ({
@@ -36,6 +37,7 @@ it("submits the native date input's current value even before its change event, 
   render(
     <QueryClientProvider client={new QueryClient()}>
       <TaskBulkEditor
+        timeZone="Asia/Tokyo"
         workspaceId="w"
         ids={["a"]}
         projectIds={["p"]}
@@ -57,7 +59,7 @@ it("submits the native date input's current value even before its change event, 
     expect(bulkOperation).toHaveBeenCalledWith({
       taskIds: ["a"],
       operation: "updateDueDate",
-      value: new Date("2026-12-16T12:00:00").toISOString(),
+      value: "2026-12-16T12:00:00.000+09:00",
     }),
   );
   await waitFor(() =>
@@ -72,6 +74,48 @@ it("submits the native date input's current value even before its change event, 
       taskIds: ["a"],
       operation: "updateDueDate",
       value: null,
+    }),
+  );
+});
+
+it("loads assignees independently of Views and intersects access across selected projects", async () => {
+  vi.mocked(getProjectMembers).mockImplementation(async ({ projectId }) =>
+    projectId === "p"
+      ? ([
+          { id: "user", name: "Shared member" },
+          { id: "other", name: "Only one project" },
+        ] as never)
+      : ([{ id: "user", name: "Shared member" }] as never),
+  );
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <TaskBulkEditor
+        workspaceId="w"
+        ids={["a"]}
+        projectIds={["p", "q"]}
+        timeZone="UTC"
+        clear={vi.fn()}
+      />
+    </QueryClientProvider>,
+  );
+  fireEvent.change(
+    screen.getByRole("combobox", { name: "parity:views.field" }),
+    { target: { value: "updateAssignee" } },
+  );
+  await screen.findByRole("option", { name: "Shared member" });
+  expect(
+    screen.queryByRole("option", { name: "Only one project" }),
+  ).not.toBeInTheDocument();
+  fireEvent.change(
+    screen.getByRole("combobox", { name: "parity:views.filterValue" }),
+    { target: { value: "user" } },
+  );
+  fireEvent.click(screen.getByRole("button", { name: "parity:planning.save" }));
+  await waitFor(() =>
+    expect(bulkOperation).toHaveBeenCalledWith({
+      taskIds: ["a"],
+      operation: "updateAssignee",
+      value: "user",
     }),
   );
 });

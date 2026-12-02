@@ -5571,8 +5571,8 @@
 			"noHealthUpdates": "Geen updates",
 			"issues": "Issues",
 			"clear": "Datum wissen",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
+			"editDescription": "Beschrijving bewerken",
+			"manageInitiatives": "Initiatieven beheren",
 			"team": "Team"
 		},
 		"roadmap": {
@@ -5927,19 +5927,20 @@
 			"notFound": "Team niet gevonden",
 			"empty": "Nog geen teams",
 			"counts": "{{members}} leden · {{projects}} projecten",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Gebruik 2–5 hoofdletters van A tot Z, bijvoorbeeld PROD of MKT. Sleutels moeten uniek zijn binnen deze werkruimte."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Initiatief toevoegen",
+			"bulkEdit": "Meerdere bewerken",
+			"issue": "Taak",
+			"partialFailure": "{{count}} items konden niet worden bijgewerkt. Controleer de resterende selectie en probeer het opnieuw.",
+			"removeInitiative": "Initiatief verwijderen",
+			"resizeColumn": "Kolombreedte van {{name}} aanpassen",
+			"selectAll": "Alle zichtbare rijen selecteren",
+			"selected": "{{count}} geselecteerd",
+			"selectRow": "{{name}} selecteren",
+			"chooseStatus": "Kies een status die alle geselecteerde projecten delen",
+			"taskPartialFailure": "{{count}} items zijn niet bijgewerkt. Controleer de selectie voordat je het opnieuw probeert; sommige items zijn mogelijk al bijgewerkt."
 		}
 	}
 }

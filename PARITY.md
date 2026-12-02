@@ -1281,3 +1281,37 @@ that the committed contract is current. The final production web build and
 `git diff --check` passed; the build retains its existing large-chunk advisory.
 The initial sandboxed workspace test attempt could not open disposable SMTP
 listeners; the complete serial rerun with local socket permission passed.
+
+### PR #26 review follow-up
+
+The completed first review identified a stale-selection race, draft lifecycle
+issues, workspace-zone due dates, Views-dependent assignee choices, partial-failure
+copy and untranslated additions. The combined fix reconciles every selection
+update against the current visible scope, keeps initiative update drafts mounted
+between tabs, and preserves project description drafts during transient refetch
+errors while still hiding protected content for access errors. Due dates now use
+noon in the workspace zone; assignees come from the intersection of authorized
+project member lists and work without Views. Task partial-failure guidance now
+explains that some selected items may already be updated. All additions are
+translated in the twenty non-English catalogs with interpolation tokens preserved.
+
+CI browser failures were selector assumptions: the project property helper now
+selects the status combobox rather than also matching the new filter trigger;
+the Teams deletion test accepts automatic socket-driven filter reset or exercises
+the explicit recovery button if the 404 path wins. It still verifies that the
+filter clears and retained projects become visible. All five planning/Teams
+browser tests passed locally against the isolated QA instance, including both
+previously failing flows. New regressions cover stale failed IDs, workspace date
+boundaries and DST, assignee availability/intersection, and draft persistence.
+
+Root lint, locale synchronization and all 22 typecheck/build graph tasks passed.
+The first heavy workspace run hit three failures in unchanged API tests; the
+complete API suite passed all 1,687 tests with four workers and unchanged timeouts.
+Local preview services and the temporary PostgreSQL server were stopped after QA.
+Review fixes are pushed together after the active review completes; reviews are
+not manually re-requested.
+
+Final review-fix client checks passed: all 2,089 web tests and all 159 mobile tests.
+Together with the successful API rerun and other workspace package suites, every
+workspace unit suite passed. The batch also passed all five browser regressions,
+root lint, locale synchronization, typechecks and diff checks.

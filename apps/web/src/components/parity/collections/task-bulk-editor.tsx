@@ -7,25 +7,34 @@ import bulkOperation from "@/fetchers/task/bulk-operation";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { getPriorityLabel } from "@/lib/i18n/domain";
 import { refreshPlanning } from "../planning/queries";
-import { useViewOptions } from "../views/queries";
+import getProjectMembers from "@/fetchers/workspace-user/get-project-members";
+import { workspaceDueDate } from "./workspace-due-date";
 export function TaskBulkEditor({
   workspaceId,
   ids,
   clear,
   projectIds,
+  timeZone,
 }: {
   workspaceId: string;
   ids: string[];
   clear: () => void;
   projectIds: string[];
+  timeZone: string;
 }) {
   const { t } = useTranslation();
   const client = useQueryClient();
   const { canUpdateTasks, canAssignTasks } = useWorkspacePermission();
-  const options = useViewOptions(workspaceId);
   const [field, setField] = useState<
     "updatePriority" | "updateStatus" | "updateAssignee" | "updateDueDate"
   >(canUpdateTasks() ? "updatePriority" : "updateAssignee");
+  const members = useQueries({
+    queries: [...new Set(projectIds)].map((projectId) => ({
+      queryKey: ["workspace-users", workspaceId, "project", projectId],
+      queryFn: () => getProjectMembers({ workspaceId, projectId }),
+      enabled: field === "updateAssignee",
+    })),
+  });
   const dateInput = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState(canUpdateTasks() ? "no-priority" : "");
   const columns = useQueries({
@@ -56,7 +65,13 @@ export function TaskBulkEditor({
         ? states
         : [
             { id: "", name: t("parity:views.unassigned") },
-            ...(options.data?.users ?? []),
+            ...(members.length && members.every((query) => query.isSuccess)
+              ? (members[0].data ?? []).filter((member) =>
+                  members.every((query) =>
+                    query.data?.some((other) => other.id === member.id),
+                  ),
+                )
+              : []),
           ];
   const mutation = useMutation({
     mutationKey: ["parity", "task-bulk"],
@@ -69,13 +84,13 @@ export function TaskBulkEditor({
         value:
           field === "updateDueDate"
             ? submittedValue
-              ? new Date(`${submittedValue}T12:00:00`).toISOString()
+              ? workspaceDueDate(submittedValue, timeZone)
               : null
             : submittedValue || null,
       });
       if (result.updatedCount !== ids.length)
         throw new Error(
-          t("parity:collections.partialFailure", {
+          t("parity:collections.taskPartialFailure", {
             count: ids.length - result.updatedCount,
           }),
         );
@@ -181,11 +196,11 @@ export function TaskBulkEditor({
         {t("parity:planning.cancel")}
       </Button>
       {(mutation.error ||
-        options.error ||
+        members.some((query) => query.isError) ||
         columns.some((query) => query.isError)) && (
         <p role="alert">
           {mutation.error?.message ??
-            options.error?.message ??
+            members.find((query) => query.error)?.error?.message ??
             columns.find((query) => query.error)?.error?.message}
         </p>
       )}

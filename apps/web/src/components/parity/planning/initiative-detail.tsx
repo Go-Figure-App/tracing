@@ -219,7 +219,8 @@ export function InitiativeDetail({
                     initiativeId={initiativeId}
                     teamId={team || undefined}
                   />
-                ) : (
+                ) : null}
+                <div hidden={tab === "issues"}>
                   <div className="flex flex-col gap-8">
                     <aside className="flex flex-wrap items-start gap-8 border-y border-border/60 py-4">
                       <ProgressMeter progress={initiative.progress} />
@@ -310,7 +311,7 @@ export function InitiativeDetail({
                       />
                     </div>
                   </div>
-                )}
+                </div>
                 {editing && (
                   <InitiativeEditor
                     workspaceId={workspaceId}

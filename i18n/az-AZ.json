@@ -5571,9 +5571,9 @@
 			"noHealthUpdates": "Yeniləmə yoxdur",
 			"issues": "Tapşırıqlar",
 			"clear": "Tarixi təmizlə",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Təsviri redaktə et",
+			"manageInitiatives": "Təşəbbüsləri idarə et",
+			"team": "Komanda"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5927,19 +5927,20 @@
 			"notFound": "Komanda tapılmadı",
 			"empty": "Hələ komanda yoxdur",
 			"counts": "{{members}} üzv · {{projects}} layihə",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "PROD və ya MKT kimi 2–5 böyük latın hərfindən istifadə edin. Açarlar bu iş məkanında unikal olmalıdır."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Təşəbbüs əlavə et",
+			"bulkEdit": "Toplu redaktə",
+			"issue": "Tapşırıq",
+			"partialFailure": "{{count}} elementi yeniləmək mümkün olmadı. Qalan seçimi yoxlayın və yenidən cəhd edin.",
+			"removeInitiative": "Təşəbbüsü sil",
+			"resizeColumn": "{{name}} sütununun ölçüsünü dəyiş",
+			"selectAll": "Bütün görünən sətirləri seç",
+			"selected": "{{count}} seçilib",
+			"selectRow": "{{name}} seç",
+			"chooseStatus": "Seçilmiş layihələr üçün ortaq status seçin",
+			"taskPartialFailure": "{{count}} element yenilənmədi. Yenidən cəhd etməzdən əvvəl seçilmiş elementləri yoxlayın; bəziləri artıq yenilənmiş ola bilər."
 		}
 	}
 }

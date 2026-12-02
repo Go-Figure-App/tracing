@@ -5571,9 +5571,9 @@
 			"noHealthUpdates": "Нема ажурирања",
 			"issues": "Задачи",
 			"clear": "Исчисти датум",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Уреди опис",
+			"manageInitiatives": "Управувај со иницијативи",
+			"team": "Тим"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5927,19 +5927,20 @@
 			"notFound": "Тимот не е пронајден",
 			"empty": "Сè уште нема тимови",
 			"counts": "{{members}} членови · {{projects}} проекти",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Користете 2–5 големи латинични букви, на пример PROD или MKT. Клучевите мора да бидат единствени во овој работен простор."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Додај иницијатива",
+			"bulkEdit": "Групно уредување",
+			"issue": "Задача",
+			"partialFailure": "Не можеа да се ажурираат {{count}} ставки. Проверете го преостанатиот избор и обидете се повторно.",
+			"removeInitiative": "Отстрани иницијатива",
+			"resizeColumn": "Промени ја ширината на колоната {{name}}",
+			"selectAll": "Избери ги сите видливи редови",
+			"selected": "Избрани: {{count}}",
+			"selectRow": "Избери {{name}}",
+			"chooseStatus": "Изберете заеднички статус за избраните проекти",
+			"taskPartialFailure": "{{count}} ставки не беа ажурирани. Проверете ги избраните ставки пред повторен обид; некои можеби веќе се ажурирани."
 		}
 	}
 }

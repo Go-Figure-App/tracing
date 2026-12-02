@@ -78,6 +78,7 @@ export function TaskCollection({
         {editable && selection.selected.length > 0 && (
           <TaskBulkEditor
             workspaceId={workspaceId}
+            timeZone={timeZone}
             ids={selection.selected}
             projectIds={[
               ...new Set(

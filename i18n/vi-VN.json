@@ -5479,9 +5479,9 @@
 			"noHealthUpdates": "Chưa có cập nhật",
 			"issues": "Vấn đề",
 			"clear": "Xóa ngày",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Chỉnh sửa mô tả",
+			"manageInitiatives": "Quản lý sáng kiến",
+			"team": "Nhóm"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -5835,19 +5835,20 @@
 			"notFound": "Không tìm thấy nhóm",
 			"empty": "Chưa có nhóm",
 			"counts": "{{members}} thành viên · {{projects}} dự án",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Dùng 2–5 chữ cái viết hoa từ A đến Z, ví dụ PROD hoặc MKT. Khóa phải là duy nhất trong không gian làm việc này."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Thêm sáng kiến",
+			"bulkEdit": "Chỉnh sửa hàng loạt",
+			"issue": "Công việc",
+			"partialFailure": "Không thể cập nhật {{count}} mục. Kiểm tra các mục còn được chọn và thử lại.",
+			"removeInitiative": "Gỡ sáng kiến",
+			"resizeColumn": "Đổi độ rộng cột {{name}}",
+			"selectAll": "Chọn tất cả các hàng đang hiển thị",
+			"selected": "Đã chọn {{count}}",
+			"selectRow": "Chọn {{name}}",
+			"chooseStatus": "Chọn trạng thái chung cho các dự án đã chọn",
+			"taskPartialFailure": "{{count}} mục chưa được cập nhật. Kiểm tra các mục đã chọn trước khi thử lại; một số mục có thể đã được cập nhật."
 		}
 	}
 }

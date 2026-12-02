@@ -97,6 +97,7 @@ export function CycleTaskList({
       {editable && selection.selected.length > 0 && (
         <TaskBulkEditor
           workspaceId={workspaceId}
+          timeZone={settings.timeZone}
           ids={selection.selected}
           projectIds={[
             ...new Set(

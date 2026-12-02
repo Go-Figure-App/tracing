@@ -5939,7 +5939,8 @@
 			"addInitiative": "Add initiative",
 			"removeInitiative": "Remove initiative",
 			"issue": "Issue",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"chooseStatus": "Choose a status shared by selected projects",
+			"taskPartialFailure": "{{count}} items were not updated. Review the selected items before retrying; some may already be updated."
 		}
 	}
 }

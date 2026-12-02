@@ -5664,9 +5664,9 @@
 			"noHealthUpdates": "Aucune mise à jour",
 			"issues": "Tickets",
 			"clear": "Effacer la date",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Modifier la description",
+			"manageInitiatives": "Gérer les initiatives",
+			"team": "Équipe"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6022,19 +6022,20 @@
 			"notFound": "Équipe introuvable",
 			"empty": "Aucune équipe pour le moment",
 			"counts": "{{members}} membres · {{projects}} projets",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Utilisez 2 à 5 lettres majuscules de A à Z, par exemple PROD ou MKT. Les clés doivent être uniques dans cet espace de travail."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Ajouter une initiative",
+			"bulkEdit": "Modification groupée",
+			"issue": "Tâche",
+			"partialFailure": "Impossible de mettre à jour {{count}} éléments. Vérifiez la sélection restante et réessayez.",
+			"removeInitiative": "Retirer une initiative",
+			"resizeColumn": "Redimensionner la colonne {{name}}",
+			"selectAll": "Sélectionner toutes les lignes visibles",
+			"selected": "{{count}} sélectionnés",
+			"selectRow": "Sélectionner {{name}}",
+			"chooseStatus": "Choisissez un statut commun aux projets sélectionnés",
+			"taskPartialFailure": "{{count}} éléments n’ont pas été mis à jour. Vérifiez la sélection avant de réessayer ; certains éléments ont peut-être déjà été mis à jour."
 		}
 	}
 }

@@ -5757,9 +5757,9 @@
 			"noHealthUpdates": "Немає оновлень",
 			"issues": "Завдання",
 			"clear": "Очистити дату",
-			"editDescription": "Edit description",
-			"manageInitiatives": "Manage initiatives",
-			"team": "Team"
+			"editDescription": "Редагувати опис",
+			"manageInitiatives": "Керувати ініціативами",
+			"team": "Команда"
 		},
 		"roadmap": {
 			"title": "Roadmap",
@@ -6117,19 +6117,20 @@
 			"notFound": "Команду не знайдено",
 			"empty": "Команд поки немає",
 			"counts": "{{members}} учасників · {{projects}} проєктів",
-			"keyHint": "Use 2–5 uppercase letters, for example PROD or MKT. Keys must be unique in this workspace."
+			"keyHint": "Використовуйте 2–5 великих латинських літер, наприклад PROD або MKT. Ключі мають бути унікальними в цьому робочому просторі."
 		},
 		"collections": {
-			"addInitiative": "Add initiative",
-			"bulkEdit": "Bulk edit",
-			"issue": "Issue",
-			"partialFailure": "{{count}} items could not be updated. Review the remaining selection and retry.",
-			"removeInitiative": "Remove initiative",
-			"resizeColumn": "Resize {{name}} column",
-			"selectAll": "Select all visible rows",
-			"selected": "{{count}} selected",
-			"selectRow": "Select {{name}}",
-			"chooseStatus": "Choose a status shared by selected projects"
+			"addInitiative": "Додати ініціативу",
+			"bulkEdit": "Масове редагування",
+			"issue": "Завдання",
+			"partialFailure": "Не вдалося оновити {{count}} елементів. Перевірте решту вибраних елементів і повторіть спробу.",
+			"removeInitiative": "Прибрати ініціативу",
+			"resizeColumn": "Змінити ширину стовпця {{name}}",
+			"selectAll": "Вибрати всі видимі рядки",
+			"selected": "Вибрано: {{count}}",
+			"selectRow": "Вибрати {{name}}",
+			"chooseStatus": "Виберіть спільний статус для вибраних проєктів",
+			"taskPartialFailure": "Не оновлено {{count}} елементів. Перед повторною спробою перевірте вибрані елементи: деякі вже могли оновитися."
 		}
 	}
 }

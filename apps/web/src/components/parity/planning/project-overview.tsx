@@ -1,3 +1,4 @@
+import { isAccessError } from "../foundation/access-error";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -28,7 +29,7 @@ export function ProjectOverview({
     queryFn: () => getProjectPlan(projectId),
     enabled,
   });
-  const project = query.isError ? undefined : query.data;
+  const project = isAccessError(query.error) ? undefined : query.data;
   const Icon = icons[project?.icon as keyof typeof icons] ?? icons.Box;
   const fields: ProjectPropertyField[] = [
     "status",
@@ -56,7 +57,7 @@ export function ProjectOverview({
             <p>{t("parity:planning.unavailable")}</p>
           ) : query.isPending ? (
             <p role="status">{t("parity:planning.loading")}</p>
-          ) : query.isError ? (
+          ) : query.isError && !project ? (
             <div role="alert">
               {query.error.message}
               <Button variant="ghost" onClick={() => query.refetch()}>
@@ -66,6 +67,14 @@ export function ProjectOverview({
           ) : (
             project && (
               <div className="space-y-8">
+                {query.isError && (
+                  <div role="alert">
+                    {query.error.message}
+                    <Button variant="ghost" onClick={() => query.refetch()}>
+                      {t("parity:planning.retry")}
+                    </Button>
+                  </div>
+                )}
                 <header className="space-y-5">
                   <Icon
                     aria-hidden="true"
